@@ -28,7 +28,7 @@ Unsigned: SmartScreen → **More info → Run anyway**.
 ## Quick start
 
 1. Double-click `QuickText.exe` (stays in the tray; first run seeds a starter library)
-2. `Ctrl+Shift+8` opens the panel → search → Enter pastes at the cursor
+2. `F1` opens the full search panel → search → Enter pastes at the cursor; or `Alt+/` opens a caret-anchored quick search panel
 3. Tray → **Manager** to edit snippets; **Settings** for hotkey, theme, language, …
 
 Same library also supports **text commands** (abbreviations), `{variable}` templates, optional **clipboard history** (default `Ctrl+Shift+V`), and **AI generate** in the Manager (bring your own key).
@@ -37,7 +37,7 @@ Same library also supports **text commands** (abbreviations), `{variable}` templ
 
 - **Search**: name / pinyin / abbreviation / body; browse by category; favorites and recent
 - **Content**: text and images; per-snippet variable placeholders; optional code highlighting
-- **Extras**: text commands, clipboard history (text, 3 days), Skills import, AI generate
+- **Extras**: text commands, clipboard history (text, 3 days / default 100 entries, max 300), Skills import, AI generate
 - **Data**: local JSON, export/import backup, daily auto-backup, portable mode (data next to the exe)
 
 ## Build

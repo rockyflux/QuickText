@@ -317,7 +317,36 @@ internal static class NativeMethods
     public static extern bool ClientToScreen(IntPtr hWnd, ref POINT lpPoint);
 
     [DllImport("user32.dll")]
+    public static extern bool GetWindowRect(IntPtr hWnd, out RECT lpRect);
+
+    [DllImport("user32.dll")]
     public static extern int GetSystemMetrics(int nIndex);
+
+    // --- IME (digit quick-pick must not steal candidate selection while composing) ---
+    private const int GCS_COMPSTR = 0x0008;
+
+    [DllImport("imm32.dll")]
+    public static extern IntPtr ImmGetContext(IntPtr hWnd);
+
+    [DllImport("imm32.dll")]
+    public static extern bool ImmReleaseContext(IntPtr hWnd, IntPtr hIMC);
+
+    [DllImport("imm32.dll", CharSet = CharSet.Unicode)]
+    public static extern int ImmGetCompositionStringW(IntPtr hIMC, int dwIndex, byte[]? lpBuf, int dwBufLen);
+
+    /// <summary>True when the focused window's IME has an in-progress composition string.</summary>
+    public static bool IsImeComposing(IntPtr hwnd)
+    {
+        if (hwnd == IntPtr.Zero) return false;
+        var imc = ImmGetContext(hwnd);
+        if (imc == IntPtr.Zero) return false;
+        try
+        {
+            int len = ImmGetCompositionStringW(imc, GCS_COMPSTR, null, 0);
+            return len > 0;
+        }
+        finally { ImmReleaseContext(hwnd, imc); }
+    }
 
     // --- per-monitor DPI (PerMonitorV2, see app.manifest) ---
     public const int MDT_EFFECTIVE_DPI = 0;
@@ -343,6 +372,7 @@ internal static class NativeMethods
     public static readonly IntPtr HWND_NOTOPMOST = new(-2);
     public const uint SWP_NOMOVE = 0x0002;
     public const uint SWP_NOSIZE = 0x0001;
+    public const uint SWP_NOZORDER = 0x0004;
     public const uint SWP_NOACTIVATE = 0x0010;
 
     // Floating ball: click without taking activation (so the search-panel summon does not fight

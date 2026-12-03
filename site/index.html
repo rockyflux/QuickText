@@ -26,7 +26,7 @@
   "name": "QuickText",
   "operatingSystem": "Windows 10+, Windows 11",
   "applicationCategory": "ProductivityApplication",
-  "softwareVersion": "1.1.3",
+  "softwareVersion": "1.1.4",
   "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
   "downloadUrl": "https://github.com/rockyflux/QuickText/releases/latest",
   "url": "https://rockyflux.github.io/QuickText/",
@@ -82,7 +82,7 @@
 
 <section class="hero">
   <div class="wrap hero-copy">
-    <a class="pill" href="https://github.com/rockyflux/QuickText/releases/tag/v1.1.3"><span class="pill-dot"></span>v1.1.3 已发布<svg><use href="#i-arrow"/></svg></a>
+    <a class="pill" href="https://github.com/rockyflux/QuickText/releases/tag/v1.1.4"><span class="pill-dot"></span>v1.1.4 已发布<svg><use href="#i-arrow"/></svg></a>
     <h1>常用文本，<br class="br-sm">几键贴到光标处。</h1>
     <p class="lede">常驻托盘。邮箱、签名、模板、回复、提示词存一次，<br class="br-lg">在任意输入框里搜拼音或打缩写，贴到光标处。</p>
     <div class="hero-actions">
@@ -119,11 +119,12 @@
           <b>已贴到光标处</b>
           <span class="toast-note">回复模板</span>
         </div>
-        <div class="keys" id="keys" aria-hidden="true"><kbd>Ctrl</kbd><kbd>Shift</kbd><kbd>8</kbd></div>
+        <div class="keys" id="keys" aria-hidden="true"><kbd>F1</kbd></div>
       </div>
     </div>
     <div class="stage-hint">
-      <span><kbd>Ctrl</kbd><kbd>Shift</kbd><kbd>8</kbd> 呼出面板</span>
+      <span><kbd>F1</kbd> 完整面板</span>
+      <span><kbd>Alt</kbd><kbd>/</kbd> 光标旁快捷搜索</span>
       <span>搜拼音 / 名称 → 回车粘贴</span>
       <button class="btn btn-sm btn-ghost" type="button" id="try">重播演示<svg><use href="#i-arrow"/></svg></button>
     </div>
@@ -153,8 +154,8 @@
       </div>
       <div class="vs-card vs-new">
         <div class="vs-label">现在</div>
-        <div class="vs-keys"><kbd>Ctrl</kbd><kbd>⇧</kbd><kbd>8</kbd></div>
-        <p>敲两三个拼音字母，回车 —— 文本落在你正在打字的地方。</p>
+        <div class="vs-keys"><kbd>F1</kbd><kbd>Alt</kbd><kbd>/</kbd></div>
+        <p>呼出面板或光标旁快捷搜索，搜一下，回车 —— 文本落在你正在打字的地方。</p>
         <div class="vs-foot"><b>不到 1 秒</b>，手不离键盘</div>
       </div>
     </div>
@@ -164,16 +165,26 @@
 <section class="section" id="how">
   <div class="wrap">
     <div class="eyebrow">怎么用</div>
-    <h2>面板搜索，或缩写一触即发。</h2>
-    <div class="duo">
+    <h2>面板搜索、光标旁快搜，或缩写一触即发。</h2>
+    <div class="duo trio">
       <article class="duo-card">
-        <div class="duo-keys"><kbd>Ctrl</kbd><kbd>⇧</kbd><kbd>8</kbd></div>
-        <h3>呼出面板</h3>
+        <div class="duo-keys"><kbd>F1</kbd></div>
+        <h3>完整搜索面板</h3>
         <p>全局热键唤起搜索面板。拼音、首字母、缩写、正文 —— 怎么记得住怎么搜，回车贴到光标处。</p>
         <ul class="ticks">
           <li>分类浏览、收藏与最近常用</li>
           <li>文本与图片条目都能贴</li>
           <li>热键可在设置里改成任意组合</li>
+        </ul>
+      </article>
+      <article class="duo-card">
+        <div class="duo-keys"><kbd>Alt</kbd><kbd>/</kbd></div>
+        <h3>光标旁快捷搜索</h3>
+        <p>在任意输入框按 <kbd class="ik">Alt</kbd><kbd class="ik">/</kbd>，面板出现在光标附近：编号列表、右侧预览，回车粘贴回原位置 —— 不必切到主窗口。</p>
+        <ul class="ticks">
+          <li>跟随光标，多显示器可用</li>
+          <li>空查询优先收藏与最近常用</li>
+          <li>默认热键可改；与 <kbd class="ik">F1</kbd> 并存</li>
         </ul>
       </article>
       <article class="duo-card">
@@ -198,7 +209,7 @@
       <article class="feat-card">
         <span class="tag">搜索</span>
         <h3>拼音直呼</h3>
-        <p>名称、拼音、缩写、正文全文；分类浏览；收藏与最近常用。</p>
+        <p>名称、拼音、缩写、正文全文；分类浏览；收藏与最近常用。<kbd class="ik">Alt</kbd><kbd class="ik">/</kbd> 还可在光标旁快搜。</p>
       </article>
       <article class="feat-card">
         <span class="tag">内容</span>
@@ -255,8 +266,8 @@
     <h2>三步，一分钟。</h2>
     <ol class="start">
       <li><span class="n">1</span><b>下载并解压</b><p>解压 zip，双击 <code>QuickText.exe</code>。托盘常驻，首次带示例库。</p></li>
-      <li><span class="n">2</span><b>呼出面板</b><p>按 <kbd class="ik">Ctrl</kbd><kbd class="ik">Shift</kbd><kbd class="ik">8</kbd>，搜拼音或名称，回车贴到光标处。</p></li>
-      <li><span class="n">3</span><b>维护你的库</b><p>托盘右键打开管理，增删条目；设置里改热键、主题、语言。</p></li>
+      <li><span class="n">2</span><b>呼出面板</b><p>按 <kbd class="ik">F1</kbd> 打开完整面板，或 <kbd class="ik">Alt</kbd><kbd class="ik">/</kbd> 在光标旁快搜；搜拼音或名称，回车贴到光标处。</p></li>
+      <li><span class="n">3</span><b>维护你的库</b><p>托盘右键打开管理，增删条目；设置里改热键（含快捷搜索）、主题、语言。</p></li>
     </ol>
     <div class="cta" id="download">
       <svg class="cta-icon" aria-hidden="true"><use href="#appicon"/></svg>
@@ -266,7 +277,7 @@
         <a class="dl-card primary" href="https://github.com/rockyflux/QuickText/releases/latest" data-os="win">
           <svg class="dl-os"><use href="#i-windows"/></svg>
           <b>Windows</b>
-          <span>v1.1.3 · x64 · 自带运行时</span>
+          <span>v1.1.4 · x64 · 自带运行时</span>
           <span>免安装，解压即用。拿不准就下这个。</span>
           <span class="dl-btn"><svg><use href="#i-download"/></svg>下载 .zip</span>
         </a>
@@ -288,7 +299,8 @@
       <details><summary>会上传我的内容吗？</summary><p>不会。搜索与粘贴全程本机。只有你主动「检查更新」或使用「AI 生成」时才会联网。</p></details>
       <details><summary>数据存在哪？</summary><p>默认在 <code>%APPDATA%\QuickText\</code>，条目库默认在「文档\QuickText」。便携模式则全部在 exe 旁的 <code>Data\</code> 下。</p></details>
       <details><summary>怎么更新？</summary><p>应用内可检查 GitHub Releases；也可到本页或 <a href="https://github.com/rockyflux/QuickText/releases">发布页</a> 下载覆盖。</p></details>
-      <details><summary>快捷键冲突了怎么办？</summary><p>在设置里点一下快捷键，按下新的组合即可。</p></details>
+      <details><summary>快捷键冲突了怎么办？</summary><p>在设置里点一下快捷键，按下新的组合即可。完整面板（默认 <kbd class="ik">F1</kbd>）与快捷搜索（默认 <kbd class="ik">Alt</kbd><kbd class="ik">/</kbd>）是两套热键，可分别改或清空停用。</p></details>
+      <details><summary><kbd class="ik">Alt</kbd><kbd class="ik">/</kbd> 和 <kbd class="ik">F1</kbd> 有什么区别？</summary><p><kbd class="ik">F1</kbd> 打开带分类浏览的完整搜索面板；<kbd class="ik">Alt</kbd><kbd class="ik">/</kbd> 在当前输入光标附近打开精简快搜（编号列表 + 预览），回车仍粘贴回原输入位置。两者共用同一本地库。</p></details>
       <details><summary>支持 Mac 或手机吗？</summary><p>目前仅 Windows。Mac / 移动端暂无计划在本仓库内交付。</p></details>
     </div>
   </div>

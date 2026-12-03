@@ -7,6 +7,7 @@
     <ui:FirstLineConverter x:Key="FirstLine"/>
     <ui:EmptyToCollapsedConverter x:Key="EmptyToCollapsed"/>
     <ui:IndexBadgeConverter x:Key="IndexBadge"/>
+    <ui:QuickSubtitleConverter x:Key="QuickSubtitle"/>
     <ui:AbbrTriggerConverter x:Key="AbbrTrigger"/>
     <ui:FavoriteVisibilityConverter x:Key="FavVis"/>
     <ui:HexToBrushConverter x:Key="HexBrush"/>
@@ -119,6 +120,77 @@
         <Setter Property="Margin" Value="6,0,0,0"/>
         <Setter Property="VerticalAlignment" Value="Center"/>
     </Style>
+
+    <!-- Quick-search index: every visible row gets 1..N (digit quick-pick still only uses 1..9). -->
+    <ui:FullIndexBadgeConverter x:Key="FullIndexBadge"/>
+
+    <!-- Rounded index chip used by the Alt+/ quick panel (design mock: grey pill, blue when selected). -->
+    <Style x:Key="QuickIndexBadge" TargetType="Border">
+        <Setter Property="Background" Value="{DynamicResource Brush.ChipBg}"/>
+        <Setter Property="CornerRadius" Value="6"/>
+        <Setter Property="Width" Value="26"/>
+        <Setter Property="Height" Value="26"/>
+        <Setter Property="Margin" Value="0,0,12,0"/>
+        <Setter Property="VerticalAlignment" Value="Center"/>
+    </Style>
+
+    <Style x:Key="QuickSnippetRowContainer" TargetType="ListBoxItem">
+        <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+        <Setter Property="Margin" Value="0,2"/>
+        <Setter Property="Foreground" Value="{DynamicResource Brush.TextPrimary}"/>
+        <Setter Property="AutomationProperties.Name" Value="{Binding Snippet.Name}"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="ListBoxItem">
+                    <Border x:Name="bd" Background="Transparent" CornerRadius="10"
+                            Padding="12,10" SnapsToDevicePixels="True">
+                        <ContentPresenter/>
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="bd" Property="Background" Value="{DynamicResource Brush.RowHover}"/>
+                        </Trigger>
+                        <Trigger Property="IsSelected" Value="True">
+                            <Setter TargetName="bd" Property="Background" Value="{DynamicResource Brush.RowSelected}"/>
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- Quick panel row: index chip + name + description/body. No icons, abbr chips, or category. -->
+    <DataTemplate x:Key="QuickSnippetRowTemplate">
+        <Grid>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+            <Border Grid.Column="0" Style="{StaticResource QuickIndexBadge}" x:Name="IndexChip">
+                <TextBlock HorizontalAlignment="Center" VerticalAlignment="Center"
+                           FontFamily="{StaticResource Font.Mono}" FontSize="12"
+                           Foreground="{DynamicResource Brush.TextFaint}"
+                           Text="{Binding (ItemsControl.AlternationIndex), RelativeSource={RelativeSource AncestorType=ListBoxItem}, Converter={StaticResource FullIndexBadge}}"/>
+            </Border>
+            <StackPanel Grid.Column="1">
+                <TextBlock FontFamily="{StaticResource Font.Ui}" FontSize="15" FontWeight="SemiBold"
+                           Foreground="{DynamicResource Brush.TextPrimary}" TextTrimming="CharacterEllipsis"
+                           ui:Highlight.Text="{Binding Snippet.Name}"
+                           ui:Highlight.Start="{Binding NameStart}"
+                           ui:Highlight.Length="{Binding NameLength}"
+                           ui:Highlight.Query="{Binding HighlightQuery, RelativeSource={RelativeSource AncestorType=Window}}"/>
+                <TextBlock Margin="0,3,0,0" FontFamily="{StaticResource Font.Ui}" FontSize="12.5"
+                           Foreground="{DynamicResource Brush.TextMuted}" TextTrimming="CharacterEllipsis"
+                           ui:Highlight.Text="{Binding Converter={StaticResource QuickSubtitle}}"
+                           ui:Highlight.Query="{Binding HighlightQuery, RelativeSource={RelativeSource AncestorType=Window}}"/>
+            </StackPanel>
+        </Grid>
+        <DataTemplate.Triggers>
+            <DataTrigger Binding="{Binding IsSelected, RelativeSource={RelativeSource AncestorType=ListBoxItem}}" Value="True">
+                <Setter TargetName="IndexChip" Property="Background" Value="{DynamicResource Brush.AbbrMatchBg}"/>
+            </DataTrigger>
+        </DataTemplate.Triggers>
+    </DataTemplate>
 
     <!-- ============ result row container ============ -->
     <Style x:Key="SnippetRowContainer" TargetType="ListBoxItem">

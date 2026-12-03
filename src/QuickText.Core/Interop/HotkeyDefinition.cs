@@ -54,6 +54,9 @@ public sealed class HotkeyDefinition
     {
         "space" => 0x20,
         "`" => 0xC0,          // VK_OEM_3
+        // VK_OEM_2: the physical key that produces '/' on US QWERTY. Other layouts may print a
+        // different glyph on the same VK — RegisterHotKey binds the VK, not the character.
+        "/" or "?" => 0xBF,
         "enter" or "return" => 0x0D,
         "tab" => 0x09,
         _ when TryFunctionKey(key, out var fvk) => fvk,          // F1..F24 → VK_F1..VK_F24
@@ -83,7 +86,7 @@ public sealed class HotkeyDefinition
         if ((Modifiers & MOD_WIN) != 0) sb.Add("Win");
         sb.Add(Vk switch
         {
-            0x20 => "Space", 0xC0 => "`", 0x0D => "Enter", 0x09 => "Tab",
+            0x20 => "Space", 0xC0 => "`", 0xBF => "/", 0x0D => "Enter", 0x09 => "Tab",
             >= 0x70 and <= 0x87 => "F" + (Vk - 0x70 + 1),
             _ => ((char)Vk).ToString(),
         });

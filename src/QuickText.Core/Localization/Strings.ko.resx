@@ -334,9 +334,11 @@ Example:
   <data name="Skills.OpenLocal"><value>로컬에서 열기</value></data>
   <data name="Skills.OpenFailed"><value>경로를 열 수 없습니다</value></data>
   <data name="Settings.ClipboardHistoryEnabled"><value>클립보드 기록 사용</value></data>
-  <data name="Settings.ClipboardHistoryHint"><value>켜면 텍스트 복사를 3일간 보관합니다. 아래 단축키로 목록을 열어 붙여넣으세요.</value></data>
+  <data name="Settings.ClipboardHistoryHint"><value>켜면 텍스트 복사를 최대 3일, 아래 개수 한도까지 보관합니다. 단축키로 목록을 열어 붙여넣으세요.</value></data>
   <data name="Settings.ClipboardHistoryHotkey"><value>클립보드 기록 단축키</value></data>
   <data name="Settings.ClipboardHistoryClear"><value>기록 비우기</value></data>
+  <data name="Settings.ClipboardHistoryMaxEntries"><value>최대 보관 개수</value></data>
+  <data name="Settings.ClipboardHistoryMaxEntriesHint"><value>기본 100, 최대 300. 초과 시 오래된 항목부터 삭제됩니다.</value></data>
   <data name="Clipboard.Title"><value>클립보드 기록</value></data>
   <data name="Clipboard.Empty"><value>기록이 없습니다</value></data>
   <data name="Search.Hint.Clipboard"><value>클립보드</value></data>
@@ -441,4 +443,9 @@ index.json 路径：{1}
   <data name="Settings.WhatsNew"><value>이 버전의 변경 사항</value></data>
   <data name="Settings.WhatsNewMissing"><value>이 빌드에 대한 업데이트 설명이 없습니다.</value></data>
   <data name="Settings.OpenReleases"><value>모든 릴리스 보기</value></data>
+  <data name="Search.QuickPlaceholder"><value>스니펫 검색...</value></data>
+  <data name="Search.QuickCount"><value>QuickText · 결과 {0}개</value></data>
+  <data name="Search.Hint.Paste"><value>붙여넣기</value></data>
+  <data name="Settings.QuickSearchHotkey"><value>빠른 검색 단축키</value></data>
+  <data name="Settings.QuickSearchHotkeyHint"><value>다른 앱에서 캐럿 근처 빠른 검색을 엽니다. 기본값 Alt+/. Delete로 기본값 복원, 비우면 사용 안 함.</value></data>
 </root>

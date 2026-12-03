@@ -17,8 +17,6 @@
             <MenuItem Header="{Binding [Ctx.Copy], Source={x:Static app:LocProxy.Instance}}" Click="OnCtxCopy">
                 <MenuItem.Icon><TextBlock Text="&#xE8C8;" FontFamily="Segoe MDL2 Assets" FontSize="14" Foreground="{DynamicResource Brush.TextMuted}"/></MenuItem.Icon>
             </MenuItem>
-            <!-- Its own string, not the rail's "Favorites" label: this item is a command that
-                 toggles, and its siblings are verbs. One string, one job. -->
             <MenuItem Header="{Binding [Ctx.Favorite], Source={x:Static app:LocProxy.Instance}}" Click="OnCtxFavorite">
                 <MenuItem.Icon><TextBlock Text="&#xE734;" FontFamily="Segoe MDL2 Assets" FontSize="14" Foreground="{DynamicResource Brush.Star}"/></MenuItem.Icon>
             </MenuItem>
@@ -37,13 +35,6 @@
             <Grid.RowDefinitions>
                 <RowDefinition Height="Auto"/>
                 <RowDefinition Height="Auto"/>
-                <!-- Star, not Auto, even in auto-height mode: with SizeToContent=Height a star row
-                     still measures to its content, but when the window's MinHeight exceeds what the
-                     content needs, the slack lands HERE instead of pooling below the footer. With
-                     Auto every row was content-sized, the Grid was top-aligned inside a 340-tall
-                     window, and two results left a dead strip under the hint bar.
-                     The preview pane lives INSIDE this row (see below): it overlays the list's
-                     bottom instead of taking a row of its own, so it can never squeeze the list. -->
                 <RowDefinition x:Name="BodyRow" Height="*"/>
                 <RowDefinition Height="Auto"/>
             </Grid.RowDefinitions>
@@ -58,7 +49,7 @@
                 <TextBlock Grid.Column="0" Text="&#xE721;" FontFamily="Segoe MDL2 Assets" FontSize="17"
                            Cursor="SizeAll"
                            Foreground="{DynamicResource Brush.TextMuted}" VerticalAlignment="Center" Margin="0,0,13,0"/>
-                <StackPanel Grid.Column="2" Orientation="Horizontal" Margin="10,0,0,0">
+                <StackPanel x:Name="ClassicChromeButtons" Grid.Column="2" Orientation="Horizontal" Margin="10,0,0,0">
                     <Button Style="{StaticResource GhostIconButton}" FontSize="14"
                             AutomationProperties.Name="{Binding [Search.Hint.New], Source={x:Static app:LocProxy.Instance}}"
                             Content="&#xE710;" Click="OnNewSnippet"
@@ -88,7 +79,8 @@
                              CaretBrush="{DynamicResource Brush.Accent}"
                              SelectionBrush="{DynamicResource Brush.Accent}"
                              VerticalContentAlignment="Center" TextChanged="OnQueryChanged"/>
-                    <TextBlock Text="{Binding [Search.Placeholder], Source={x:Static app:LocProxy.Instance}}"
+                    <TextBlock x:Name="QueryPlaceholder"
+                               Text="{Binding [Search.Placeholder], Source={x:Static app:LocProxy.Instance}}"
                                FontFamily="{StaticResource Font.Ui}" FontSize="19"
                                Foreground="{DynamicResource Brush.TextFaint}" IsHitTestVisible="False"
                                VerticalAlignment="Center">
@@ -108,9 +100,9 @@
 
             <Border Grid.Row="1" Height="1" Background="{DynamicResource Brush.Divider}" Margin="16,0"/>
 
-            <!-- body: browse (two-pane) / search results / empty -->
+            <!-- body: classic browse / search / empty, or quick side-by-side -->
             <Grid Grid.Row="2" Margin="8,7,8,7">
-                <!-- browse mode: category rail | snippets -->
+                <!-- Classic: category rail | snippets -->
                 <Grid x:Name="BrowseView">
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition Width="182"/>
@@ -138,7 +130,7 @@
                              MouseDoubleClick="OnResultsDoubleClick"/>
                 </Grid>
 
-                <!-- search mode: flat ranked results -->
+                <!-- Classic: flat ranked results -->
                 <ListBox x:Name="Results" Visibility="Collapsed" Background="Transparent" BorderThickness="0" MaxHeight="404"
                          HorizontalContentAlignment="Stretch" AlternationCount="99"
                          VirtualizingPanel.IsVirtualizing="False" ScrollViewer.CanContentScroll="False"
@@ -150,6 +142,59 @@
                          SelectionChanged="OnSnippetSelectionChanged"
                          MouseLeftButtonUp="OnListClick"
                          MouseDoubleClick="OnResultsDoubleClick"/>
+
+                <!-- Quick mode: numbered list | side preview -->
+                <Grid x:Name="QuickView" Visibility="Collapsed">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="6*"/>
+                        <ColumnDefinition Width="4*"/>
+                    </Grid.ColumnDefinitions>
+                    <ListBox x:Name="QuickResults" Grid.Column="0" Background="Transparent" BorderThickness="0"
+                             Margin="4,0,4,0" MaxHeight="404" MinHeight="280"
+                             HorizontalContentAlignment="Stretch" AlternationCount="10000"
+                             VirtualizingPanel.IsVirtualizing="False" ScrollViewer.CanContentScroll="False"
+                             ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                             ItemTemplate="{StaticResource QuickSnippetRowTemplate}"
+                             ItemContainerStyle="{StaticResource QuickSnippetRowContainer}"
+                             ContextMenu="{StaticResource RowMenu}"
+                             PreviewMouseRightButtonDown="OnRowRightClick"
+                             SelectionChanged="OnSnippetSelectionChanged"
+                             MouseLeftButtonUp="OnListClick"
+                             MouseDoubleClick="OnResultsDoubleClick"/>
+                    <Border Grid.Column="1" Margin="8,4,8,4" Padding="16,14"
+                            Background="{DynamicResource Brush.CardBg}"
+                            BorderBrush="{DynamicResource Brush.Stroke}" BorderThickness="1"
+                            CornerRadius="12">
+                        <Grid>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="*"/>
+                                <RowDefinition Height="Auto"/>
+                            </Grid.RowDefinitions>
+                            <TextBlock x:Name="QuickPreviewTitle" Grid.Row="0"
+                                       FontFamily="{StaticResource Font.Ui}" FontSize="16" FontWeight="SemiBold"
+                                       Foreground="{DynamicResource Brush.TextPrimary}" TextTrimming="CharacterEllipsis"/>
+                            <TextBlock x:Name="QuickPreviewSub" Grid.Row="1" Margin="0,6,0,0"
+                                       FontFamily="{StaticResource Font.Ui}" FontSize="12.5"
+                                       Foreground="{DynamicResource Brush.TextMuted}" TextWrapping="Wrap"
+                                       MaxHeight="54" TextTrimming="CharacterEllipsis"/>
+                            <ScrollViewer Grid.Row="2" Margin="0,12,0,0" VerticalScrollBarVisibility="Auto">
+                                <Grid>
+                                    <TextBlock x:Name="QuickPreviewText" TextWrapping="Wrap"
+                                               FontFamily="{StaticResource Font.Ui}" FontSize="13" LineHeight="19"
+                                               Foreground="{DynamicResource Brush.TextMuted}"/>
+                                    <Image x:Name="QuickPreviewImage" Stretch="Uniform" MaxHeight="200"
+                                           HorizontalAlignment="Left" Visibility="Collapsed"/>
+                                </Grid>
+                            </ScrollViewer>
+                            <StackPanel Grid.Row="3" Orientation="Horizontal" Margin="0,14,0,0">
+                                <Border Style="{StaticResource HintKey}"><TextBlock Text="Enter" Style="{StaticResource HintKeyText}"/></Border>
+                                <TextBlock Text="{Binding [Search.Hint.Paste], Source={x:Static app:LocProxy.Instance}}" Style="{StaticResource HintLabel}"/>
+                            </StackPanel>
+                        </Grid>
+                    </Border>
+                </Grid>
 
                 <!-- empty state -->
                 <StackPanel x:Name="EmptyState" Visibility="Collapsed" MinHeight="118"
@@ -168,12 +213,7 @@
                             Click="OnInitBuiltinSeed"/>
                 </StackPanel>
 
-                <!-- Full-text preview of the selected snippet, OVERLAID on the list's bottom.
-                     Two states: COLLAPSED (default) is a one-line strip — the body's first line
-                     plus a chevron — costing the list a third of a row; EXPANDED grows the pane
-                     over the list's bottom (rows stay reachable: CapPreview pads the lists, and
-                     selecting another snippet folds the pane back to the strip). Opaque Surface
-                     background — rows scrolling under a translucent pane would ghost through. -->
+                <!-- Classic overlay preview (hidden in quick mode) -->
                 <Border x:Name="PreviewPane" Visibility="Collapsed" Panel.ZIndex="1"
                         VerticalAlignment="Bottom" Margin="12,0,12,10"
                         Background="{DynamicResource Brush.Surface}"
@@ -182,8 +222,6 @@
                     <StackPanel>
                         <Border x:Name="PreviewHeader" Cursor="Hand" Padding="2,7,2,7"
                                 MouseLeftButtonUp="OnPreviewToggle">
-                            <!-- hover affordance lives in a Style, not an attribute: an inline
-                                 Background would outrank the IsMouseOver trigger and eat it. -->
                             <Border.Style>
                                 <Style TargetType="Border">
                                     <Setter Property="Background" Value="Transparent"/>
@@ -223,31 +261,17 @@
                 </Border>
             </Grid>
 
-            <!-- footer: empty chrome + hint labels also drag; AutostartSwitch / resize grip stay interactive -->
+            <!-- footer -->
             <Border Grid.Row="3" Background="{DynamicResource Brush.FooterBg}" CornerRadius="0,0,16,16" Padding="18,10"
                     MouseLeftButtonDown="OnChromeDrag">
-                <!-- Two COLUMNS, not two overlapping layers in one cell: the legend and the result
-                     count used to be stacked on top of each other, so at the panel's own MinWidth a
-                     long translation (Russian) ran straight under the count and both became
-                     illegible. The count now reserves its width, and the legend — progressive
-                     disclosure, least important on the right — clips instead of colliding. -->
                 <Grid>
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition Width="*"/>
                         <ColumnDefinition Width="Auto"/>
                     </Grid.ColumnDefinitions>
-                    <!-- The legend follows the state: with no rows there is nothing to select, and
-                         Enter creates instead of sends (see OnPreviewKeyDown). Two prebuilt Enter
-                         groups rather than retargeting one label, so the localized bindings stay
-                         live through a language switch. -->
-                    <!-- WrapPanel, not a clipped StackPanel: clipping cut at whatever pixel the edge
-                         fell on, which sliced a word in half — German showed "esc Scl", French left a
-                         one-pixel stub of "Fermer" that reads as a rendering artifact. Wrapping keeps
-                         every hint legible and costs one extra footer line only at the narrowest
-                         widths, where the alternative was losing the hint anyway. -->
-                    <!-- The 4px bottom on each group is the gutter BETWEEN wrapped lines; the -4 here cancels
-                         it again when nothing wraps, so the common single-line footer keeps its old height. -->
-                    <WrapPanel Grid.Column="0" Orientation="Horizontal" HorizontalAlignment="Left" Margin="0,0,0,-4">
+
+                    <!-- Classic legend -->
+                    <WrapPanel x:Name="ClassicHints" Grid.Column="0" Orientation="Horizontal" HorizontalAlignment="Left" Margin="0,0,0,-4">
                         <StackPanel x:Name="HintNav" Orientation="Horizontal" Margin="0,0,16,4">
                             <Border Style="{StaticResource HintKey}"><TextBlock Text="↑↓" Style="{StaticResource HintKeyText}"/></Border>
                             <TextBlock Text="{Binding [Search.Hint.Nav], Source={x:Static app:LocProxy.Instance}}" Style="{StaticResource HintLabel}"/>
@@ -266,10 +290,6 @@
                             </Border>
                             <TextBlock Text="{Binding [Search.Hint.QuickPick], Source={x:Static app:LocProxy.Instance}}" Style="{StaticResource HintLabel}"/>
                         </StackPanel>
-                        <!-- Search.Hint.Create, NOT Search.Hint.New: this Enter runs the same action
-                             as the empty-state button (Search.CreateNew, "创建「x」"), and an action
-                             keeps one name everywhere. "新建" belongs to the + button, which makes a
-                             blank snippet instead. -->
                         <StackPanel x:Name="HintCreate" Orientation="Horizontal" Margin="0,0,16,4" Visibility="Collapsed">
                             <Border Style="{StaticResource HintKey}"><TextBlock Text="↵" Style="{StaticResource HintKeyText}"/></Border>
                             <TextBlock Text="{Binding [Search.Hint.Create], Source={x:Static app:LocProxy.Instance}}" Style="{StaticResource HintLabel}"/>
@@ -284,9 +304,6 @@
                             <Border Style="{StaticResource HintKey}"><TextBlock Text="esc" Style="{StaticResource HintKeyText}"/></Border>
                             <TextBlock Text="{Binding [Search.Hint.Close], Source={x:Static app:LocProxy.Instance}}" Style="{StaticResource HintLabel}"/>
                         </StackPanel>
-                        <!-- Immediately after esc: start-with-Windows toggle (same Interop.Autostart
-                             path as Settings). Stays in the legend WrapPanel so it sits next to esc
-                             instead of colliding with CountText on the right. -->
                         <StackPanel Orientation="Horizontal" Margin="16,0,0,4" VerticalAlignment="Center">
                             <CheckBox x:Name="AutostartSwitch" Style="{StaticResource FooterSwitch}"
                                       Content="{Binding [Tray.Autostart], Source={x:Static app:LocProxy.Instance}}"
@@ -295,14 +312,30 @@
                                       Checked="OnAutostartChanged" Unchecked="OnAutostartChanged"/>
                         </StackPanel>
                     </WrapPanel>
+
+                    <!-- Quick legend: count on the left, keys on the right (design mock) -->
+                    <TextBlock x:Name="QuickCountText" Grid.Column="0" Visibility="Collapsed"
+                               VerticalAlignment="Center"
+                               FontFamily="{StaticResource Font.Ui}" FontSize="11.5"
+                               Foreground="{DynamicResource Brush.TextFaint}"/>
+                    <StackPanel x:Name="QuickHints" Grid.Column="1" Orientation="Horizontal" Visibility="Collapsed"
+                                VerticalAlignment="Center">
+                        <Border Style="{StaticResource HintKey}" Margin="0,0,6,0"><TextBlock Text="↑↓" Style="{StaticResource HintKeyText}"/></Border>
+                        <TextBlock Text="{Binding [Search.Hint.Nav], Source={x:Static app:LocProxy.Instance}}" Style="{StaticResource HintLabel}" Margin="0,0,14,0"/>
+                        <Border Style="{StaticResource HintKey}" Margin="0,0,6,0"><TextBlock Text="Enter" Style="{StaticResource HintKeyText}"/></Border>
+                        <TextBlock Text="{Binding [Search.Hint.Paste], Source={x:Static app:LocProxy.Instance}}" Style="{StaticResource HintLabel}" Margin="0,0,14,0"/>
+                        <Border Style="{StaticResource HintKey}" Margin="0,0,6,0"><TextBlock Text="Esc" Style="{StaticResource HintKeyText}"/></Border>
+                        <TextBlock Text="{Binding [Search.Hint.Close], Source={x:Static app:LocProxy.Instance}}" Style="{StaticResource HintLabel}"/>
+                    </StackPanel>
+
                     <TextBlock Grid.Column="1" x:Name="CountText" VerticalAlignment="Center" Margin="12,0,0,0"
                                FontFamily="{StaticResource Font.Ui}" FontSize="11.5"
                                Foreground="{DynamicResource Brush.TextFaint}"/>
                 </Grid>
             </Border>
 
-            <!-- resize grip -->
-            <pt:Thumb Grid.Row="3" HorizontalAlignment="Right" VerticalAlignment="Bottom" Width="18" Height="18"
+            <!-- resize grip (classic only — toggled in code) -->
+            <pt:Thumb x:Name="ResizeGrip" Grid.Row="3" HorizontalAlignment="Right" VerticalAlignment="Bottom" Width="18" Height="18"
                       Margin="0,0,3,3" Cursor="SizeNWSE" DragDelta="OnResizeDrag">
                 <pt:Thumb.Template>
                     <ControlTemplate TargetType="pt:Thumb">

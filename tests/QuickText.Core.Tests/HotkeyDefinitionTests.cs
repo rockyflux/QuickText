@@ -29,6 +29,16 @@ public class HotkeyDefinitionTests
     }
 
     [Fact]
+    public void Parses_alt_slash_round_trips()
+    {
+        var h = HotkeyDefinition.Parse("Alt+/");
+        Assert.Equal(1u, h.Modifiers);        // MOD_ALT
+        Assert.Equal(0xBFu, h.Vk);            // VK_OEM_2
+        Assert.Equal("Alt+/", h.ToString());
+        Assert.Equal(0xBFu, HotkeyDefinition.Parse("Alt+?").Vk);   // same physical key alias
+    }
+
+    [Fact]
     public void Parses_ctrl_shift_digit_round_trips()
     {
         var h = HotkeyDefinition.Parse("Ctrl+Shift+8");

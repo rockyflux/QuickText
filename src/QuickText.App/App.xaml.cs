@@ -19,6 +19,7 @@ public partial class App : Application
     private GlobalHotkey _hotkey = null!;
     private GlobalHotkey? _captureHotkey;
     private GlobalHotkey? _clipboardHotkey;
+    private GlobalHotkey? _quickSearchHotkey;
     private KeyboardHook _hook = null!;
     private ClipboardHistoryStore _clipboardStore = null!;
     private ClipboardHistoryWatcher? _clipboardWatcher;
@@ -383,7 +384,9 @@ public partial class App : Application
         ApplyMenu();
         LocalizationService.Instance.PropertyChanged += (_, _) => Dispatcher.Invoke(ApplyMenu);
 
-        _clipboardStore = new ClipboardHistoryStore(Core.AppPaths.ClipboardHistoryPath);
+        _clipboardStore = new ClipboardHistoryStore(
+            Core.AppPaths.ClipboardHistoryPath,
+            state.Settings.ClipboardHistoryMaxEntries);
         _clipboardWatcher = new ClipboardHistoryWatcher(
             _hotkeyHwnd,
             () => AppState.Current.Settings.ClipboardHistoryEnabled,
@@ -666,6 +669,7 @@ public partial class App : Application
         _hotkey?.Dispose(); _hotkey = null!;
         _captureHotkey?.Dispose(); _captureHotkey = null;
         _clipboardHotkey?.Dispose(); _clipboardHotkey = null;
+        _quickSearchHotkey?.Dispose(); _quickSearchHotkey = null;
         _tapHook?.Dispose(); _tapHook = null;
         if (_settingsOpenCount > 0 || _hotkeyHwnd == IntPtr.Zero) return;   // suspended, or not started (--smoke)
         RegisterHotkey(_hotkeyHwnd);
@@ -675,7 +679,9 @@ public partial class App : Application
 
     /// <summary>Shared store for Settings clear / history panel. Null under --smoke before startup.</summary>
     internal ClipboardHistoryStore ClipboardHistory =>
-        _clipboardStore ??= new ClipboardHistoryStore(Core.AppPaths.ClipboardHistoryPath);
+        _clipboardStore ??= new ClipboardHistoryStore(
+            Core.AppPaths.ClipboardHistoryPath,
+            AppState.Current.Settings.ClipboardHistoryMaxEntries);
 
     /// <summary>A Settings window opened — turn summon triggers off so its capture boxes get the keys.</summary>
     public void SuspendSummonTriggers() { _settingsOpenCount++; ArmSummonTriggers(); }
@@ -808,6 +814,30 @@ public partial class App : Application
             Balloon(string.Format(LocalizationService.Instance["Msg.HotkeyInvalid"], settings.ClipboardHistoryHotkey),
                 NotificationIcon.Warning);
         }
+
+        // Fourth hotkey: caret-anchored quick search (default Alt+/). Independent of summon/tap
+        // mode so F1 (or tap) keeps working. Empty string = disabled.
+        try
+        {
+            if (!string.IsNullOrWhiteSpace(settings.QuickSearchHotkey))
+            {
+                var def = HotkeyDefinition.Parse(settings.QuickSearchHotkey);
+                _quickSearchHotkey = new GlobalHotkey(hwnd, def, GlobalHotkey.DefaultId + 3);
+                _quickSearchHotkey.Pressed += () =>
+                {
+                    Interop.PasteTarget.Remember(Interop.NativeMethods.GetForegroundWindow());
+                    ShowQuickSearch();
+                };
+                if (!_quickSearchHotkey.TryRegister(out _))
+                    Balloon(string.Format(LocalizationService.Instance["Msg.HotkeyTaken"], settings.QuickSearchHotkey),
+                        NotificationIcon.Warning);
+            }
+        }
+        catch (FormatException)
+        {
+            Balloon(string.Format(LocalizationService.Instance["Msg.HotkeyInvalid"], settings.QuickSearchHotkey),
+                NotificationIcon.Warning);
+        }
     }
 
     private IntPtr WndProc(IntPtr hwnd, int msg, IntPtr wParam, IntPtr lParam, ref bool handled)
@@ -815,6 +845,7 @@ public partial class App : Application
         if (_hotkey != null && _hotkey.HandleMessage(msg, wParam)) handled = true;
         else if (_captureHotkey != null && _captureHotkey.HandleMessage(msg, wParam)) handled = true;
         else if (_clipboardHotkey != null && _clipboardHotkey.HandleMessage(msg, wParam)) handled = true;
+        else if (_quickSearchHotkey != null && _quickSearchHotkey.HandleMessage(msg, wParam)) handled = true;
         else if (_clipboardWatcher != null && _clipboardWatcher.HandleMessage(msg)) handled = true;
         else if (msg == ShowPanelMsg && ShowPanelMsg != 0)
         {
@@ -1451,6 +1482,9 @@ public partial class App : Application
             id => AppState.Current.RecordUse(id),
             () => state.Settings.CopyToClipboardOnly, () => state.Settings.AutoSend);
         if (state.Settings.AbbrEnabled) _hook.Install();
+
+        // Apply a tighter/looser clipboard-history cap immediately (may rewrite clipboard-history.json).
+        _clipboardStore?.ApplyMaxEntries(state.Settings.ClipboardHistoryMaxEntries);
     }
 
     /// <summary>
@@ -1475,7 +1509,20 @@ public partial class App : Application
         }
         if (_clipboardPanel is { IsVisible: true }) _clipboardPanel.Hide();
         _panel ??= new SearchPanel();
-        _panel.ShowForCurrentForeground(captureTarget);
+        _panel.ShowForCurrentForeground(captureTarget, quickMode: false);
+    }
+
+    /// <summary>Alt+/ (or configured) quick-search: same SearchPanel singleton, caret-anchored chrome.</summary>
+    private void ShowQuickSearch(bool toggle = true)
+    {
+        if (toggle && _panel is { IsVisible: true } p && p.IsOnCursorMonitor())
+        {
+            p.Hide();
+            return;
+        }
+        if (_clipboardPanel is { IsVisible: true }) _clipboardPanel.Hide();
+        _panel ??= new SearchPanel();
+        _panel.ShowForCurrentForeground(captureTarget: true, quickMode: true);
     }
 
     private void ShowClipboardHistory(bool toggle = true)
@@ -1599,6 +1646,7 @@ public partial class App : Application
         _hotkey?.Dispose();
         _captureHotkey?.Dispose();
         _clipboardHotkey?.Dispose();
+        _quickSearchHotkey?.Dispose();
         _clipboardWatcher?.Dispose();
         _tapHook?.Dispose();
         try { _clipboardPanel?.Close(); } catch { /* shutting down */ }

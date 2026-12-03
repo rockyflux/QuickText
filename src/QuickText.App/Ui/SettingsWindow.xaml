@@ -146,6 +146,22 @@
                                            Text="{Binding [Settings.CaptureHotkeyHint], Source={x:Static app:LocProxy.Instance}}"/>
                             </StackPanel>
 
+                            <StackPanel Style="{StaticResource SetField}">
+                                <TextBlock Text="{Binding [Settings.QuickSearchHotkey], Source={x:Static app:LocProxy.Instance}}"
+                                           Style="{StaticResource SetFieldLabel}"/>
+                                <ui:AccessibleHotkeyBox x:Name="QuickSearchHotkeyBox" Background="{DynamicResource Brush.InputBg}" BorderBrush="{DynamicResource Brush.InputBorder}"
+                                        BorderThickness="1" CornerRadius="7" Padding="12,9" Focusable="True" Cursor="Hand" FocusVisualStyle="{StaticResource AppFocusVisual}"
+                                        AutomationProperties.Name="{Binding [Settings.QuickSearchHotkey], Source={x:Static app:LocProxy.Instance}}"
+                                        AutomationProperties.HelpText="{Binding [Settings.QuickSearchHotkeyHint], Source={x:Static app:LocProxy.Instance}}"
+                                        MouseLeftButtonDown="OnQuickSearchHotkeyClick" PreviewKeyDown="OnHotkeyKeyDown"
+                                        LostKeyboardFocus="OnHotkeyLostFocus">
+                                    <TextBlock x:Name="QuickSearchHotkeyText" FontFamily="{StaticResource Font.Ui}" FontSize="14"
+                                               Foreground="{DynamicResource Brush.TextPrimary}"/>
+                                </ui:AccessibleHotkeyBox>
+                                <TextBlock Style="{StaticResource SetHint}"
+                                           Text="{Binding [Settings.QuickSearchHotkeyHint], Source={x:Static app:LocProxy.Instance}}"/>
+                            </StackPanel>
+
                             <StackPanel Style="{StaticResource SetField}" Margin="0">
                                 <TextBlock Text="{Binding [Settings.PanelPlacement], Source={x:Static app:LocProxy.Instance}}"
                                            Style="{StaticResource SetFieldLabel}"/>
@@ -268,6 +284,16 @@
                                     <TextBlock x:Name="ClipboardHistoryHotkeyText" FontFamily="{StaticResource Font.Ui}" FontSize="14"
                                                Foreground="{DynamicResource Brush.TextPrimary}"/>
                                 </ui:AccessibleHotkeyBox>
+                            </StackPanel>
+                            <StackPanel Style="{StaticResource SetField}">
+                                <TextBlock x:Name="ClipboardHistoryMaxEntriesLabel"
+                                           Text="{Binding [Settings.ClipboardHistoryMaxEntries], Source={x:Static app:LocProxy.Instance}}"
+                                           Style="{StaticResource SetFieldLabel}"/>
+                                <TextBox x:Name="ClipboardHistoryMaxEntriesBox" Style="{StaticResource DarkTextBox}" Width="96" HorizontalAlignment="Left"
+                                         AutomationProperties.Name="{Binding [Settings.ClipboardHistoryMaxEntries], Source={x:Static app:LocProxy.Instance}}"
+                                         AutomationProperties.LabeledBy="{Binding ElementName=ClipboardHistoryMaxEntriesLabel}"/>
+                                <TextBlock Style="{StaticResource SetHintIndent}"
+                                           Text="{Binding [Settings.ClipboardHistoryMaxEntriesHint], Source={x:Static app:LocProxy.Instance}}"/>
                             </StackPanel>
                             <StackPanel Style="{StaticResource SetField}" Margin="0">
                                 <Button x:Name="ClipboardHistoryClear" Style="{StaticResource DarkButton}" HorizontalAlignment="Left"

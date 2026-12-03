@@ -334,9 +334,11 @@ Example:
   <data name="Skills.OpenLocal"><value>Open locally</value></data>
   <data name="Skills.OpenFailed"><value>Could not open that path</value></data>
   <data name="Settings.ClipboardHistoryEnabled"><value>Keep clipboard history</value></data>
-  <data name="Settings.ClipboardHistoryHint"><value>When on, text copies are kept for 3 days. Use the hotkey below to open the list and paste.</value></data>
+  <data name="Settings.ClipboardHistoryHint"><value>When on, text copies are kept for up to 3 days and within the max-entry limit below. Use the hotkey to open the list and paste.</value></data>
   <data name="Settings.ClipboardHistoryHotkey"><value>Clipboard history hotkey</value></data>
   <data name="Settings.ClipboardHistoryClear"><value>Clear history</value></data>
+  <data name="Settings.ClipboardHistoryMaxEntries"><value>Max entries</value></data>
+  <data name="Settings.ClipboardHistoryMaxEntriesHint"><value>Default 100, up to 300. Older entries are dropped when over the limit.</value></data>
   <data name="Clipboard.Title"><value>Clipboard history</value></data>
   <data name="Clipboard.Empty"><value>No entries yet</value></data>
   <data name="Search.Hint.Clipboard"><value>Clipboard</value></data>
@@ -441,4 +443,9 @@ index.json 路径：{1}
   <data name="Settings.WhatsNew"><value>নতুন কী</value></data>
   <data name="Settings.WhatsNewMissing"><value>এই বিল্ডের জন্য আপডেট নোট নেই।</value></data>
   <data name="Settings.OpenReleases"><value>সব রিলিজ দেখুন</value></data>
+  <data name="Search.QuickPlaceholder"><value>Search snippets...</value></data>
+  <data name="Search.QuickCount"><value>QuickText · {0} results</value></data>
+  <data name="Search.Hint.Paste"><value>Paste</value></data>
+  <data name="Settings.QuickSearchHotkey"><value>Quick search hotkey</value></data>
+  <data name="Settings.QuickSearchHotkeyHint"><value>Summon the caret-anchored quick search panel from any app. Default Alt+/. Delete restores the default; clear to disable.</value></data>
 </root>

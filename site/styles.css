@@ -225,7 +225,9 @@ h3{font-size:19px;letter-spacing:-.015em;margin:0;font-weight:600}
 
 /* duo */
 .duo{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:48px}
-@media (max-width:760px){.duo{grid-template-columns:1fr}}
+.duo.trio{grid-template-columns:1fr 1fr 1fr}
+@media (max-width:980px){.duo.trio{grid-template-columns:1fr 1fr}}
+@media (max-width:760px){.duo,.duo.trio{grid-template-columns:1fr}}
 .duo-card{border:1px solid var(--line);border-radius:var(--r-lg);padding:32px;background:var(--card);position:relative;overflow:hidden}
 .duo-keys{display:flex;gap:8px;margin-bottom:28px}
 .duo-keys kbd{min-width:48px;height:48px;font-size:20px;border-radius:11px}

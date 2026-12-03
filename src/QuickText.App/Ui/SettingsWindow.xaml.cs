@@ -65,19 +65,21 @@ public partial class SettingsWindow : Window
     private FormState? _savedForm;
 
     private sealed record FormState(
-        string Hotkey, string CaptureHotkey, string ClipboardHistoryHotkey, string SummonMode, string SummonTapKey,
+        string Hotkey, string CaptureHotkey, string QuickSearchHotkey, string ClipboardHistoryHotkey,
+        string SummonMode, string SummonTapKey,
         bool TapDouble, string DataFolder, string Language, string AbbrBlacklist, string AbbrPrefix,
         string TerminatorChars, bool AbbrEnabled, bool RestoreClipboard, bool ClipboardHistoryEnabled,
-        bool AutoSend, bool ClickToSend,
+        string ClipboardHistoryMaxEntries, bool AutoSend, bool ClickToSend,
         bool ClipboardOnly, string Placement, string Theme, bool Autostart, bool CheckUpdates,
         string AiFingerprint);
 
     private FormState CurrentForm() => new(
-        _hotkey.Trim(), _captureHotkey.Trim(), _clipboardHistoryHotkey.Trim(), _summonMode, _summonTapKey,
+        _hotkey.Trim(), _captureHotkey.Trim(), _quickSearchHotkey.Trim(), _clipboardHistoryHotkey.Trim(),
+        _summonMode, _summonTapKey,
         SummonTapDouble.IsChecked == true, DataFolder.Text.Trim(), (LangCombo.SelectedValue as string) ?? "",
         AbbrBlacklist.Text.Trim(), CurrentAbbrPrefix(), BuildTerminators(),
         AbbrEnabled.IsChecked == true, RestoreClipboard.IsChecked == true, ClipboardHistoryEnabled.IsChecked == true,
-        AutoSend.IsChecked == true,
+        ClipboardHistoryMaxEntriesBox.Text.Trim(), AutoSend.IsChecked == true,
         ClickToSend.IsChecked == true, _clipboardOnly, _placement, _theme, Autostart.IsChecked == true,
         CheckUpdates.IsChecked == true, AiConfigList.Fingerprint(_aiConfigs));
 
@@ -88,6 +90,7 @@ public partial class SettingsWindow : Window
 
     private string _hotkey = "";
     private string _captureHotkey = "";
+    private string _quickSearchHotkey = "";
     private string _clipboardHistoryHotkey = "";
     private string _summonMode = "hotkey";
     private string _summonTapKey = "";
@@ -105,6 +108,7 @@ public partial class SettingsWindow : Window
         HotkeyBox.InvokeRequested += (_, _) => BeginCapture(HotkeyBox);
         SummonTapBox.InvokeRequested += (_, _) => StartTapCapture();
         CaptureBox.InvokeRequested += (_, _) => BeginCapture(CaptureBox);
+        QuickSearchHotkeyBox.InvokeRequested += (_, _) => BeginCapture(QuickSearchHotkeyBox);
         ClipboardHistoryHotkeyBox.InvokeRequested += (_, _) => BeginCapture(ClipboardHistoryHotkeyBox);
         WindowTheming.UseDarkChrome(this);
         WindowTheming.ApplyFlowDirection(this);
@@ -115,6 +119,8 @@ public partial class SettingsWindow : Window
         HotkeyText.Text = HotkeyDisplay(_hotkey);
         _captureHotkey = s.CaptureHotkey;
         CaptureText.Text = HotkeyDisplay(_captureHotkey);
+        _quickSearchHotkey = s.QuickSearchHotkey;
+        QuickSearchHotkeyText.Text = HotkeyDisplay(_quickSearchHotkey);
         _clipboardHistoryHotkey = s.ClipboardHistoryHotkey;
         ClipboardHistoryHotkeyText.Text = HotkeyDisplay(_clipboardHistoryHotkey);
         _summonTapKey = s.SummonTapKey;
@@ -134,6 +140,7 @@ public partial class SettingsWindow : Window
         AbbrEnabled.IsChecked = s.AbbrEnabled;
         RestoreClipboard.IsChecked = s.RestoreClipboard;
         ClipboardHistoryEnabled.IsChecked = s.ClipboardHistoryEnabled;
+        ClipboardHistoryMaxEntriesBox.Text = s.ClipboardHistoryMaxEntries.ToString(CultureInfo.InvariantCulture);
         AutoSend.IsChecked = s.AutoSend;
         ClickToSend.IsChecked = s.ClickToSend;
         Autostart.IsChecked = QuickText.App.Interop.Autostart.IsEnabled();
@@ -413,7 +420,15 @@ public partial class SettingsWindow : Window
             return (HotkeyText, () => _hotkey, v => _hotkey = v);
         if (ReferenceEquals(box, ClipboardHistoryHotkeyBox))
             return (ClipboardHistoryHotkeyText, () => _clipboardHistoryHotkey, v => _clipboardHistoryHotkey = v);
+        if (ReferenceEquals(box, QuickSearchHotkeyBox))
+            return (QuickSearchHotkeyText, () => _quickSearchHotkey, v => _quickSearchHotkey = v);
         return (CaptureText, () => _captureHotkey, v => _captureHotkey = v);
+    }
+
+    private void OnQuickSearchHotkeyClick(object sender, MouseButtonEventArgs e)
+    {
+        BeginCapture(QuickSearchHotkeyBox);
+        e.Handled = true;
     }
 
     private void OnHotkeyBoxClick(object sender, MouseButtonEventArgs e)
@@ -483,7 +498,17 @@ public partial class SettingsWindow : Window
         if (Application.Current is App app)
             app.ClipboardHistory.Clear();
         else
-            new Core.Clipboard.ClipboardHistoryStore(Core.AppPaths.ClipboardHistoryPath).Clear();
+            new Core.Clipboard.ClipboardHistoryStore(
+                Core.AppPaths.ClipboardHistoryPath,
+                AppState.Current.Settings.ClipboardHistoryMaxEntries).Clear();
+    }
+
+    private static int ParseClipboardHistoryMaxEntries(string raw)
+    {
+        if (!int.TryParse(raw.Trim(), NumberStyles.Integer, CultureInfo.InvariantCulture, out var n)
+            && !int.TryParse(raw.Trim(), NumberStyles.Integer, CultureInfo.CurrentCulture, out n))
+            return AppSettings.DefaultClipboardHistoryMaxEntries;
+        return Core.Clipboard.ClipboardHistoryStore.ClampMaxEntries(n);
     }
 
     private void BeginCapture(Border box)
@@ -528,7 +553,13 @@ public partial class SettingsWindow : Window
             // Capture / clipboard-history hotkeys are optional — clearing disables summon for that
             // feature. The SUMMON box is the only keyboard entry in hotkey mode, so clearing it
             // would lock the user out; Delete there falls back to the default instead of empty.
-            t.Set(ReferenceEquals(_capBox, HotkeyBox) ? Core.Settings.AppSettings.DefaultHotkey : "");
+            // Summon box → restore default F1; quick-search → restore Alt+/; others clear (disable).
+            if (ReferenceEquals(_capBox, HotkeyBox))
+                t.Set(Core.Settings.AppSettings.DefaultHotkey);
+            else if (ReferenceEquals(_capBox, QuickSearchHotkeyBox))
+                t.Set(Core.Settings.AppSettings.DefaultQuickSearchHotkey);
+            else
+                t.Set("");
             EndCapture();
             return;
         }
@@ -560,6 +591,7 @@ public partial class SettingsWindow : Window
     {
         if (!ReferenceEquals(box, HotkeyBox) && combo == _hotkey) return true;
         if (!ReferenceEquals(box, CaptureBox) && combo == _captureHotkey) return true;
+        if (!ReferenceEquals(box, QuickSearchHotkeyBox) && combo == _quickSearchHotkey) return true;
         if (!ReferenceEquals(box, ClipboardHistoryHotkeyBox) && combo == _clipboardHistoryHotkey) return true;
         return false;
     }
@@ -653,6 +685,8 @@ public partial class SettingsWindow : Window
         {
             Key.Space => "Space",
             Key.Oem3 => "`",
+            // Oem2 is '/' on US QWERTY; OemQuestion is the shifted form of the same key.
+            Key.Oem2 or Key.OemQuestion => "/",
             Key.Enter => "Enter",
             Key.Tab => "Tab",
             _ => null,
@@ -872,8 +906,10 @@ public partial class SettingsWindow : Window
             s.SummonMode = Core.Interop.ModifierTapKeys.IsValidTap(_summonMode, _summonTapKey) ? "tap" : "hotkey";
             s.Hotkey = _hotkey.Trim();
             s.CaptureHotkey = _captureHotkey.Trim();
+            s.QuickSearchHotkey = _quickSearchHotkey.Trim();
             s.ClipboardHistoryEnabled = ClipboardHistoryEnabled.IsChecked == true;
             s.ClipboardHistoryHotkey = _clipboardHistoryHotkey.Trim();
+            s.ClipboardHistoryMaxEntries = ParseClipboardHistoryMaxEntries(ClipboardHistoryMaxEntriesBox.Text);
             s.SummonTapKey = _summonTapKey;
             s.SummonTapDouble = SummonTapDouble.IsChecked == true;
             s.DataFolder = DataFolder.Text.Trim();

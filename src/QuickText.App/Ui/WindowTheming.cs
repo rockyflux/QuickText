@@ -378,7 +378,12 @@ internal static class WindowTheming
         return IntPtr.Zero;
     }
 
-    private static bool TryMonitorWorkAreaPx(IntPtr monitor, out NativeMethods.RECT rcWork)
+    /// <summary>Physical-pixel work area of <paramref name="monitor"/>; used by caret parking
+    /// before DIP conversion so PerMonitorV2 can flip the HWND onto that screen first.</summary>
+    internal static bool TryMonitorWorkAreaPx(IntPtr monitor, out NativeMethods.RECT rcWork)
+        => TryMonitorWorkAreaPxCore(monitor, out rcWork);
+
+    private static bool TryMonitorWorkAreaPxCore(IntPtr monitor, out NativeMethods.RECT rcWork)
     {
         rcWork = default;
         if (monitor == IntPtr.Zero) return false;

@@ -315,9 +315,11 @@ index.json 路径：{1}
   <data name="Settings.RestoreClipboard"><value>保留原剪贴板内容</value></data>
   <data name="Settings.RestoreClipboardHint"><value>粘贴时会临时占用剪贴板，之后放回你原来复制的内容。默认关闭：少数程序读剪贴板较慢，还原可能赶在它读取之前，导致贴出旧内容。</value></data>
   <data name="Settings.ClipboardHistoryEnabled"><value>记录剪贴板历史</value></data>
-  <data name="Settings.ClipboardHistoryHint"><value>开启后记录文本复制，保留最近 3 天；用下方快捷键呼出列表并粘贴。</value></data>
+  <data name="Settings.ClipboardHistoryHint"><value>开启后记录文本复制，保留最近 3 天且不超过下方条数上限；用快捷键呼出列表并粘贴。</value></data>
   <data name="Settings.ClipboardHistoryHotkey"><value>呼出剪贴板历史</value></data>
   <data name="Settings.ClipboardHistoryClear"><value>清空历史</value></data>
+  <data name="Settings.ClipboardHistoryMaxEntries"><value>最大保留条数</value></data>
+  <data name="Settings.ClipboardHistoryMaxEntriesHint"><value>默认 100，最多 300。超出时丢弃更早的记录。</value></data>
   <data name="Clipboard.Title"><value>剪贴板历史</value></data>
   <data name="Clipboard.Empty"><value>暂无记录</value></data>
   <data name="Search.Hint.Clipboard"><value>剪贴板</value></data>
@@ -491,4 +493,9 @@ index.json 路径：{1}
   <data name="Settings.WhatsNew"><value>本版更新</value></data>
   <data name="Settings.WhatsNewMissing"><value>暂无本版更新说明。</value></data>
   <data name="Settings.OpenReleases"><value>查看全部发行说明</value></data>
+  <data name="Search.QuickPlaceholder"><value>搜索快捷短语...</value></data>
+  <data name="Search.QuickCount"><value>QuickText · {0} 条结果</value></data>
+  <data name="Search.Hint.Paste"><value>粘贴</value></data>
+  <data name="Settings.QuickSearchHotkey"><value>快捷搜索热键</value></data>
+  <data name="Settings.QuickSearchHotkeyHint"><value>在任意应用中呼出跟随光标的快捷搜索面板。默认 Alt+/；按 Delete 恢复默认。留空则停用。</value></data>
 </root>

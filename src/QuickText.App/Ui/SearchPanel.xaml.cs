@@ -75,6 +75,10 @@ public partial class SearchPanel : Window
     // Enable/Disable/Save on every panel show.
     private bool _suppressAutostartNotify;
 
+    /// <summary>Alt+/ quick-search presentation: numbered list + side preview, caret-anchored.
+    /// Classic F1/tray summon keeps the browse rail and overlay preview.</summary>
+    private bool _quickMode;
+
     public SearchPanel()
     {
         InitializeComponent();
@@ -239,7 +243,9 @@ public partial class SearchPanel : Window
     /// <param name="captureTarget">False when the panel is opened BY a launch of the exe rather than
     /// from a window the user was working in: there is no meaningful paste destination then, so the
     /// send falls back to the clipboard instead of typing into the launcher's window.</param>
-    public void ShowForCurrentForeground(bool captureTarget = true)
+    /// <param name="quickMode">True for the Alt+/ caret-anchored quick panel; false keeps the
+    /// classic browse/search chrome (F1 / tray / second-launch).</param>
+    public void ShowForCurrentForeground(bool captureTarget = true, bool quickMode = false)
     {
         // Paste destination: never the taskbar / our own windows (those make every send look like
         // "only copied"). PasteTarget keeps the last real app window across tray / re-summon.
@@ -255,6 +261,8 @@ public partial class SearchPanel : Window
             else if (!PasteTarget.IsPasteable(_target))
                 _target = IntPtr.Zero;
         }
+        _quickMode = quickMode;
+        ApplyPresentationMode();
         _suppressQueryNotify = true;
         try { Query.Text = ""; }
         finally { _suppressQueryNotify = false; }
@@ -285,11 +293,52 @@ public partial class SearchPanel : Window
         Query.Focus();
     }
 
+    /// <summary>Swap classic ↔ quick chrome without rebuilding the singleton window.</summary>
+    private void ApplyPresentationMode()
+    {
+        bool quick = _quickMode;
+        ClassicChromeButtons.Visibility = quick ? Visibility.Collapsed : Visibility.Visible;
+        ClassicHints.Visibility = quick ? Visibility.Collapsed : Visibility.Visible;
+        CountText.Visibility = quick ? Visibility.Collapsed : Visibility.Visible;
+        QuickHints.Visibility = quick ? Visibility.Visible : Visibility.Collapsed;
+        QuickCountText.Visibility = quick ? Visibility.Visible : Visibility.Collapsed;
+        ResizeGrip.Visibility = quick ? Visibility.Collapsed : Visibility.Visible;
+        AutostartSwitch.Visibility = quick ? Visibility.Collapsed : Visibility.Visible;
+
+        // Placeholder: quick panel uses a dedicated string; classic keeps "搜索，或 @分类".
+        var loc = LocalizationService.Instance;
+        QueryPlaceholder.Text = quick ? loc["Search.QuickPlaceholder"] : loc["Search.Placeholder"];
+        Query.SetValue(System.Windows.Automation.AutomationProperties.NameProperty,
+            quick ? loc["Search.QuickPlaceholder"] : loc["Search.Placeholder"]);
+
+        if (quick)
+        {
+            // Quick mode never keeps the pin state from a previous classic session.
+            _pinned = false;
+            PinButton.Content = "\uE718";
+            BrowseView.Visibility = Visibility.Collapsed;
+            Results.Visibility = Visibility.Collapsed;
+            PreviewPane.Visibility = Visibility.Collapsed;
+            _previewWanted = false;
+            ApplyListPadding(false);
+        }
+        else
+        {
+            QuickView.Visibility = Visibility.Collapsed;
+            QuickPreviewTitle.Text = "";
+            QuickPreviewSub.Text = "";
+            QuickPreviewText.Text = "";
+            QuickPreviewImage.Source = null;
+            QuickPreviewImage.Visibility = Visibility.Collapsed;
+        }
+    }
+
     // Compact auto-height until the user resizes; then a fixed remembered size.
     private void EnterManualMode()
     {
         SizeToContent = SizeToContent.Manual;
-        CategoryRail.MaxHeight = BrowseList.MaxHeight = Results.MaxHeight = double.PositiveInfinity;
+        CategoryRail.MaxHeight = BrowseList.MaxHeight = Results.MaxHeight = QuickResults.MaxHeight =
+            double.PositiveInfinity;
     }
 
     private void EnterAutoMode()
@@ -298,12 +347,33 @@ public partial class SearchPanel : Window
         // BodyRow stays star in both modes — see the XAML comment. A star row measures to its
         // content under SizeToContent, so auto-height still works; it only changes where the
         // slack goes once MinHeight kicks in.
-        CategoryRail.MaxHeight = BrowseList.MaxHeight = Results.MaxHeight = 404;
+        CategoryRail.MaxHeight = BrowseList.MaxHeight = Results.MaxHeight = QuickResults.MaxHeight = 404;
     }
 
     private void PositionAndSize()
     {
         var s = AppState.Current.Settings;
+
+        if (_quickMode)
+        {
+            // Quick panel ignores remembered classic bounds / placement — always caret-first.
+            EnterAutoMode();
+            SizeToContent = SizeToContent.Manual;
+            Width = 900;
+            Height = 540;
+            MinWidth = 720;
+            MinHeight = 420;
+            double estH = Height;
+            if (CaretLocator.TryLocate(this, _target, out var anchor))
+                CaretLocator.PlaceNear(this, _target, anchor, Width, estH, chromeInset: 18);
+            else
+                PlaceTopCenter(PreferredWorkArea());
+            return;
+        }
+
+        // Restore classic sizing floors when leaving quick mode.
+        MinWidth = 480;
+        MinHeight = 340;
 
         if (s.PanelW >= MinWidth && s.PanelH >= MinHeight)
         {
@@ -317,7 +387,7 @@ public partial class SearchPanel : Window
             Width = 680;
         }
         // Estimated height for clamping before layout has run (auto mode).
-        double estH = s.PanelH >= MinHeight ? s.PanelH : 520;
+        double estHClassic = s.PanelH >= MinHeight ? s.PanelH : 520;
 
         switch (s.PanelPlacement)
         {
@@ -339,7 +409,13 @@ public partial class SearchPanel : Window
                 break;
 
             case "caret":
-                if (TryPlaceAtCaret(estH)) break;
+                if (TryPlaceAtCaret(estHClassic)) break;
+                // Enrich classic caret mode with the same UIA / mouse degradations as quick search.
+                if (CaretLocator.TryLocate(this, _target, out var classicAnchor))
+                {
+                    CaretLocator.PlaceNear(this, _target, classicAnchor, Width, estHClassic, chromeInset: 18);
+                    break;
+                }
                 PlaceTopCenter(PreferredWorkArea());
                 break;
 
@@ -542,7 +618,8 @@ public partial class SearchPanel : Window
 
     private void SaveBounds()
     {
-        if (WindowState != WindowState.Normal) return;
+        // Quick mode uses a fixed caret-anchored size — never overwrite the classic panel memory.
+        if (_quickMode || WindowState != WindowState.Normal) return;
         var s = AppState.Current.Settings;
         bool manual = SizeToContent == SizeToContent.Manual;
         double w = manual ? Width : s.PanelW;
@@ -587,12 +664,17 @@ public partial class SearchPanel : Window
         _debounce.Start();
     }
 
-    private bool Browsing => BrowseView.Visibility == Visibility.Visible;
+    private bool Browsing => !_quickMode && BrowseView.Visibility == Visibility.Visible;
 
-    // Empty query -> browse by category; typed query -> flat ranked search.
+    // Empty query -> browse by category (classic) / favorites+recents (quick);
+    // typed query -> flat ranked search.
     private void Refresh()
     {
-        if (string.IsNullOrWhiteSpace(Query.Text)) ShowBrowse();
+        if (string.IsNullOrWhiteSpace(Query.Text))
+        {
+            if (_quickMode) ShowQuickHome();
+            else ShowBrowse();
+        }
         else ShowSearch();
     }
 
@@ -606,10 +688,59 @@ public partial class SearchPanel : Window
         if (!string.IsNullOrWhiteSpace(Query.Text)) ShowSearch();
     }
 
+    /// <summary>Quick mode empty-query list: favorites first, then recents not already listed.</summary>
+    private void ShowQuickHome()
+    {
+        var loc = LocalizationService.Instance;
+        HighlightQuery = "";
+        BrowseView.Visibility = Visibility.Collapsed;
+        Results.Visibility = Visibility.Collapsed;
+        HintCat.Visibility = Visibility.Collapsed;
+
+        var seen = new HashSet<string>(StringComparer.Ordinal);
+        var hits = new List<SearchHit>();
+        void Add(IEnumerable<Snippet> snippets)
+        {
+            foreach (var s in snippets)
+            {
+                if (!seen.Add(s.Id)) continue;
+                hits.Add(new SearchHit(s, AppState.Current.CategoryOf(s.Id), 0));
+            }
+        }
+        Add(AppState.Current.Favorites(50));
+        Add(AppState.Current.Recents(40));
+
+        if (hits.Count == 0)
+        {
+            // Fall back to a flat slice of the library so the panel is never blank.
+            foreach (var c in AppState.Current.Categories)
+                Add(c.Snippets.Take(20));
+        }
+
+        if (hits.Count == 0)
+        {
+            QuickView.Visibility = Visibility.Collapsed;
+            ShowEmpty(loc["Search.Empty.Title"], loc["Search.Empty.Sub"]);
+            ShowEmptyActions(loc);
+            QuickCountText.Text = string.Format(loc["Search.QuickCount"], 0);
+            SetHints(hasRows: false, canCreate: false);
+            return;
+        }
+
+        EmptyState.Visibility = Visibility.Collapsed;
+        QuickView.Visibility = Visibility.Visible;
+        QuickResults.ItemsSource = hits;
+        QuickResults.SelectedIndex = 0;
+        QuickCountText.Text = string.Format(loc["Search.QuickCount"], hits.Count);
+        SetHints(hasRows: true, canCreate: false);
+        UpdatePreview();
+    }
+
     private void ShowBrowse()
     {
         var loc = LocalizationService.Instance;
         HighlightQuery = "";
+        QuickView.Visibility = Visibility.Collapsed;
         var cats = AppState.Current.Categories;
         if (cats.Count == 0 || cats.Sum(c => c.Snippets.Count) == 0)
         {
@@ -716,12 +847,24 @@ public partial class SearchPanel : Window
         PreviewImage.Source = null;
         PreviewImage.Visibility = Visibility.Collapsed;
         PreviewText.Visibility = Visibility.Collapsed;
+        QuickPreviewImage.Source = null;
+        QuickPreviewImage.Visibility = Visibility.Collapsed;
+        QuickPreviewText.Visibility = Visibility.Collapsed;
 
         if (ActiveList.SelectedItem is not SearchHit hit)
         {
             _previewWanted = false;
             _previewHit = null;
+            QuickPreviewTitle.Text = "";
+            QuickPreviewSub.Text = "";
+            QuickPreviewText.Text = "";
             CapPreview();
+            return;
+        }
+
+        if (_quickMode)
+        {
+            await UpdateQuickSidePreview(hit, gen);
             return;
         }
         // A new selection starts folded: reading the previous body must not keep pressing the
@@ -769,6 +912,49 @@ public partial class SearchPanel : Window
             _previewWanted = false;
         }
         CapPreview();
+    }
+
+    private async Task UpdateQuickSidePreview(SearchHit hit, int gen)
+    {
+        var sn = hit.Snippet;
+        _previewHit = hit;
+        _previewWanted = false;   // classic overlay stays off in quick mode
+        CapPreview();
+
+        QuickPreviewTitle.Text = sn.Name ?? "";
+        var sub = !string.IsNullOrWhiteSpace(sn.Description)
+            ? sn.Description.Trim()
+            : "";
+        QuickPreviewSub.Text = sub;
+        QuickPreviewSub.Visibility = string.IsNullOrEmpty(sub) ? Visibility.Collapsed : Visibility.Visible;
+
+        if (sn.IsImage)
+        {
+            QuickPreviewText.Text = "";
+            QuickPreviewText.Visibility = Visibility.Collapsed;
+            var image = await ImageLoader.LoadAsync(sn.ImagePath, 960);
+            if (gen != _previewImageGen || !ReferenceEquals(_previewHit?.Snippet, sn)) return;
+            if (image != null)
+            {
+                QuickPreviewImage.Source = image;
+                QuickPreviewImage.Visibility = Visibility.Visible;
+            }
+            return;
+        }
+
+        QuickPreviewImage.Visibility = Visibility.Collapsed;
+        if (string.IsNullOrEmpty(sn.Body))
+        {
+            QuickPreviewText.Text = "";
+            QuickPreviewText.Visibility = Visibility.Collapsed;
+            return;
+        }
+
+        const int previewMaxChars = 2000;
+        QuickPreviewText.Text = Core.SnippetNaming.Ellipsize(sn.Body, previewMaxChars, " …");
+        QuickPreviewText.FlowDirection = Core.BidiText.IsRightToLeft(sn.Body)
+            ? FlowDirection.RightToLeft : FlowDirection.LeftToRight;
+        QuickPreviewText.Visibility = Visibility.Visible;
     }
 
     private void PopulateBrowseList()
@@ -823,9 +1009,41 @@ public partial class SearchPanel : Window
             category = null;
             keywords = Query.Text;
         }
+        // Quick mode has no @-category rail — treat the whole query as keywords.
+        if (_quickMode)
+        {
+            category = null;
+            keywords = Query.Text;
+        }
         HighlightQuery = keywords;
 
         var hits = AppState.Current.Search.Search(keywords, category: category);
+        SetHints(hasRows: hits.Count > 0, canCreate: !_quickMode && true);
+
+        if (_quickMode)
+        {
+            Results.Visibility = Visibility.Collapsed;
+            CountText.Text = "";
+            QuickCountText.Text = string.Format(loc["Search.QuickCount"], hits.Count);
+            if (hits.Count > 0)
+            {
+                QuickResults.ItemsSource = hits;
+                QuickResults.SelectedIndex = 0;
+                QuickView.Visibility = Visibility.Visible;
+                EmptyState.Visibility = Visibility.Collapsed;
+            }
+            else
+            {
+                QuickView.Visibility = Visibility.Collapsed;
+                QuickResults.ItemsSource = null;
+                ShowEmpty(string.Format(loc["Search.NoMatch"], Query.Text.Trim()), loc["Search.NoMatch.Sub"]);
+                CreateButton.Visibility = Visibility.Collapsed;   // quick panel: search only
+                InitSeedButton.Visibility = Visibility.Collapsed;
+            }
+            return;
+        }
+
+        QuickView.Visibility = Visibility.Collapsed;
         Results.ItemsSource = hits;
         CountText.Text = hits.Count == 0 ? "" : string.Format(loc["Search.Count.Hits"], hits.Count);
 
@@ -854,6 +1072,12 @@ public partial class SearchPanel : Window
     /// </summary>
     private void SetHints(bool hasRows, bool canCreate)
     {
+        if (_quickMode)
+        {
+            // Quick footer is fixed chrome; visibility of the keycaps panel is enough.
+            QuickHints.Visibility = Visibility.Visible;
+            return;
+        }
         HintNav.Visibility = HintSend.Visibility = HintQuick.Visibility =
             hasRows ? Visibility.Visible : Visibility.Collapsed;
         HintCreate.Visibility = !hasRows && canCreate ? Visibility.Visible : Visibility.Collapsed;
@@ -973,7 +1197,7 @@ public partial class SearchPanel : Window
     private void OnOpenManager(object sender, RoutedEventArgs e) => OpenThenDismiss(() => new ManagerWindow());
     private void OnOpenSettings(object sender, RoutedEventArgs e) => OpenThenDismiss(() => new SettingsWindow());
 
-    private ListBox ActiveList => Browsing ? BrowseList : Results;
+    private ListBox ActiveList => _quickMode ? QuickResults : Browsing ? BrowseList : Results;
 
     // Handle navigation at the window level so keys work regardless of focus.
     protected override void OnPreviewKeyDown(KeyEventArgs e)
@@ -989,6 +1213,20 @@ public partial class SearchPanel : Window
             return;
         }
 
+        // Quick mode: bare 1..9 selects when the query is empty and IME is not composing.
+        // (A non-empty query must keep digits for typing; Alt+1..9 above still works anytime.)
+        if (_quickMode
+            && Keyboard.Modifiers == ModifierKeys.None
+            && key >= Key.D1 && key <= Key.D9
+            && string.IsNullOrEmpty(Query.Text)
+            && !IsImeComposingNow())
+        {
+            QuickSend(key - Key.D1);
+            e.Handled = true;
+            base.OnPreviewKeyDown(e);
+            return;
+        }
+
         switch (key)
         {
             case Key.Down: Move(ActiveList, 1); e.Handled = true; break;
@@ -996,7 +1234,7 @@ public partial class SearchPanel : Window
             case Key.Left when Browsing: Move(CategoryRail, -1); e.Handled = true; break;
             case Key.Right when Browsing: Move(CategoryRail, 1); e.Handled = true; break;
             case Key.Enter:
-                if (!Browsing && Results.Items.Count == 0 && Query.Text.Trim().Length > 0) CreateNew();
+                if (!_quickMode && !Browsing && Results.Items.Count == 0 && Query.Text.Trim().Length > 0) CreateNew();
                 else Output();
                 e.Handled = true;
                 break;
@@ -1013,13 +1251,30 @@ public partial class SearchPanel : Window
         base.OnPreviewKeyDown(e);
     }
 
+    private bool IsImeComposingNow()
+    {
+        try
+        {
+            var hwnd = new System.Windows.Interop.WindowInteropHelper(this).Handle;
+            if (hwnd != IntPtr.Zero && NativeMethods.IsImeComposing(hwnd)) return true;
+            // Also check the focused child (the search box often owns the IMC).
+            if (System.Windows.Interop.HwndSource.FromDependencyObject(Query) is System.Windows.Interop.HwndSource hs
+                && NativeMethods.IsImeComposing(hs.Handle))
+                return true;
+        }
+        catch { }
+        return false;
+    }
+
     private void ToggleFavoriteSelected()
     {
         if (ActiveList.SelectedItem is not SearchHit hit) return;
         int idx = ActiveList.SelectedIndex;
         AppState.Current.ToggleFavorite(hit.Snippet.Id);
         // Rebuild rows so the star updates; keep the caret on the same row.
-        if (Browsing) PopulateBrowseList(); else ShowSearch();
+        if (_quickMode && string.IsNullOrWhiteSpace(Query.Text)) ShowQuickHome();
+        else if (Browsing) PopulateBrowseList();
+        else ShowSearch();
         if (idx >= 0 && idx < ActiveList.Items.Count) ActiveList.SelectedIndex = idx;
     }
 
@@ -1278,7 +1533,8 @@ public partial class SearchPanel : Window
 
         // Dragging means "park it here": switch to remembered position so the next summon stays put
         // (window/caret modes would otherwise re-place and discard the drag).
-        if (App.InSmoke) return;
+        // Quick mode always re-anchors to the caret — never rewrite classic placement from a drag.
+        if (App.InSmoke || _quickMode) return;
         var s = AppState.Current.Settings;
         s.PanelPlacement = "fixed";
         s.PanelX = Left;

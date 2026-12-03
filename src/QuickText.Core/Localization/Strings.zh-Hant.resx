@@ -334,9 +334,11 @@
   <data name="Skills.OpenLocal"><value>本機開啟</value></data>
   <data name="Skills.OpenFailed"><value>無法開啟該路徑</value></data>
   <data name="Settings.ClipboardHistoryEnabled"><value>記錄剪貼簿歷史</value></data>
-  <data name="Settings.ClipboardHistoryHint"><value>開啟後記錄文字複製，保留最近 3 天；用下方快捷鍵呼出列表並貼上。</value></data>
+  <data name="Settings.ClipboardHistoryHint"><value>開啟後記錄文字複製，保留最近 3 天且不超過下方條數上限；用快捷鍵呼出列表並貼上。</value></data>
   <data name="Settings.ClipboardHistoryHotkey"><value>呼出剪貼簿歷史</value></data>
   <data name="Settings.ClipboardHistoryClear"><value>清空歷史</value></data>
+  <data name="Settings.ClipboardHistoryMaxEntries"><value>最大保留條數</value></data>
+  <data name="Settings.ClipboardHistoryMaxEntriesHint"><value>預設 100，最多 300。超出時丟棄更早的記錄。</value></data>
   <data name="Clipboard.Title"><value>剪貼簿歷史</value></data>
   <data name="Clipboard.Empty"><value>暫無記錄</value></data>
   <data name="Search.Hint.Clipboard"><value>剪貼簿</value></data>
@@ -441,4 +443,9 @@ index.json 路径：{1}
   <data name="Settings.WhatsNew"><value>本版更新</value></data>
   <data name="Settings.WhatsNewMissing"><value>暫無本版更新說明。</value></data>
   <data name="Settings.OpenReleases"><value>查看全部發行說明</value></data>
+  <data name="Search.QuickPlaceholder"><value>搜尋快捷短語...</value></data>
+  <data name="Search.QuickCount"><value>QuickText · {0} 條結果</value></data>
+  <data name="Search.Hint.Paste"><value>貼上</value></data>
+  <data name="Settings.QuickSearchHotkey"><value>快捷搜尋熱鍵</value></data>
+  <data name="Settings.QuickSearchHotkeyHint"><value>在任意應用中呼出跟隨游標的快捷搜尋面板。預設 Alt+/；按 Delete 恢復預設。留空則停用。</value></data>
 </root>

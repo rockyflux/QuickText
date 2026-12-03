@@ -334,9 +334,11 @@ Example:
   <data name="Skills.OpenLocal"><value>エクスプローラーで開く</value></data>
   <data name="Skills.OpenFailed"><value>パスを開けません</value></data>
   <data name="Settings.ClipboardHistoryEnabled"><value>クリップボード履歴を記録</value></data>
-  <data name="Settings.ClipboardHistoryHint"><value>オンにするとテキストのコピーを 3 日間保持。下のホットキーで一覧を開き貼り付け。</value></data>
+  <data name="Settings.ClipboardHistoryHint"><value>オンにするとテキストのコピーを最大 3 日間、下記の件数上限まで保持。ホットキーで一覧を開き貼り付け。</value></data>
   <data name="Settings.ClipboardHistoryHotkey"><value>履歴ホットキー</value></data>
   <data name="Settings.ClipboardHistoryClear"><value>履歴を消去</value></data>
+  <data name="Settings.ClipboardHistoryMaxEntries"><value>最大保持件数</value></data>
+  <data name="Settings.ClipboardHistoryMaxEntriesHint"><value>既定 100、最大 300。超えた古い項目は削除されます。</value></data>
   <data name="Clipboard.Title"><value>クリップボード履歴</value></data>
   <data name="Clipboard.Empty"><value>まだありません</value></data>
   <data name="Search.Hint.Clipboard"><value>履歴</value></data>
@@ -441,4 +443,9 @@ index.json 路径：{1}
   <data name="Settings.WhatsNew"><value>この版の更新内容</value></data>
   <data name="Settings.WhatsNewMissing"><value>このビルドの更新説明はありません。</value></data>
   <data name="Settings.OpenReleases"><value>すべてのリリースを見る</value></data>
+  <data name="Search.QuickPlaceholder"><value>スニペットを検索...</value></data>
+  <data name="Search.QuickCount"><value>QuickText · {0} 件</value></data>
+  <data name="Search.Hint.Paste"><value>貼り付け</value></data>
+  <data name="Settings.QuickSearchHotkey"><value>クイック検索ホットキー</value></data>
+  <data name="Settings.QuickSearchHotkeyHint"><value>任意のアプリでキャレット付近のクイック検索を呼び出します。既定は Alt+/。Delete で既定に戻し、空にすると無効。</value></data>
 </root>

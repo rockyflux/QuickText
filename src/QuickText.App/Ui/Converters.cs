@@ -232,6 +232,44 @@ public sealed class IndexBadgeConverter : IValueConverter
         => throw new NotSupportedException();
 }
 
+/// <summary>List index -> "1".."N" for the quick-search panel (all rows numbered).</summary>
+public sealed class FullIndexBadgeConverter : IValueConverter
+{
+    public object Convert(object value, Type targetType, object parameter, CultureInfo culture)
+        => value is int i && i >= 0 ? (i + 1).ToString() : "";
+
+    public object ConvertBack(object value, Type targetType, object parameter, CultureInfo culture)
+        => throw new NotSupportedException();
+}
+
+/// <summary>SearchHit → description, or first body line when description is empty.</summary>
+public sealed class QuickSubtitleConverter : IValueConverter
+{
+    public object Convert(object value, Type targetType, object parameter, CultureInfo culture)
+    {
+        if (value is QuickText.Core.Search.SearchHit hit)
+        {
+            if (!string.IsNullOrWhiteSpace(hit.Snippet.Description))
+                return FirstLine(hit.Snippet.Description);
+            if (hit.Snippet.IsImage)
+                return "";
+            return FirstLine(hit.Snippet.Body);
+        }
+        return value as string ?? "";
+    }
+
+    private static string FirstLine(string? s)
+    {
+        s ??= "";
+        int nl = s.IndexOfAny(new[] { '\r', '\n' });
+        if (nl >= 0) s = s.Substring(0, nl);
+        return s.Trim();
+    }
+
+    public object ConvertBack(object value, Type targetType, object parameter, CultureInfo culture)
+        => throw new NotSupportedException();
+}
+
 /// <summary>Empty/whitespace string -> Collapsed, otherwise Visible.</summary>
 public sealed class EmptyToCollapsedConverter : IValueConverter
 {

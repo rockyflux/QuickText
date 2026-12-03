@@ -4,7 +4,7 @@ public sealed class AppSettings
 {
     // Single source for the summon combo: the field default AND the settings-UI fallback (when the
     // user clears the summon box) both read this, so "restore default" can't drift from "new default".
-    public const string DefaultHotkey = "Ctrl+Shift+8";
+    public const string DefaultHotkey = "F1";
     // How the panel is summoned — the two are mutually exclusive: "hotkey" uses Hotkey (a key
     // combo via RegisterHotKey), "tap" uses SummonTapKey (tap/double-tap a lone modifier).
     public string SummonMode { get; set; } = "hotkey";
@@ -14,11 +14,20 @@ public sealed class AppSettings
     public string SummonTapKey { get; set; } = "";
     public bool SummonTapDouble { get; set; }   // true = double-tap, false = single-tap
     public string CaptureHotkey { get; set; } = "";   // save clipboard as a snippet; empty = disabled
-    // Opt-in clipboard history (text only, 3-day retention). Missing field → off.
+    // Dedicated quick-search summon (caret-anchored panel). Independent of Hotkey / tap mode so
+    // F1 (or the user's summon combo) stays available. Empty = disabled. Missing field → default.
+    public const string DefaultQuickSearchHotkey = "Alt+/";
+    public string QuickSearchHotkey { get; set; } = DefaultQuickSearchHotkey;
+    // Opt-in clipboard history (text only, 3-day retention + row cap). Missing Enabled → off.
     public bool ClipboardHistoryEnabled { get; set; }
     public const string DefaultClipboardHistoryHotkey = "Ctrl+Shift+V";
     // Empty = no summon hotkey (recording can still run when Enabled).
     public string ClipboardHistoryHotkey { get; set; } = DefaultClipboardHistoryHotkey;
+    // How many recent text copies to keep (also bounded by the 3-day window). Missing field →
+    // default 100; AbsoluteMaxEntries on the store is the hard ceiling (300).
+    public const int DefaultClipboardHistoryMaxEntries = Clipboard.ClipboardHistoryStore.DefaultMaxEntries;
+    public const int AbsoluteMaxClipboardHistoryMaxEntries = Clipboard.ClipboardHistoryStore.AbsoluteMaxEntries;
+    public int ClipboardHistoryMaxEntries { get; set; } = DefaultClipboardHistoryMaxEntries;
     // "dark" (the design of record) | "light" | "system" (follow the Windows app-theme preference).
     public string Theme { get; set; } = "dark";
     public string DataFolder { get; set; } = "";
