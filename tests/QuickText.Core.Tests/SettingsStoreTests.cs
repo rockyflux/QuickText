@@ -12,13 +12,14 @@ public class SettingsStoreTests
     {
         var store = new SettingsStore(TempFile());
         var s = store.Load();
-        Assert.Equal("Ctrl+Shift+8", s.Hotkey);
+        Assert.Equal(AppSettings.DefaultHotkey, s.Hotkey);
         Assert.True(s.AbbrEnabled);
         Assert.Equal("/", s.AbbrPrefix);
         Assert.Equal(" \t\r\n", s.TerminatorChars);
         Assert.False(s.RestoreClipboard);
         Assert.False(s.ClipboardHistoryEnabled);
         Assert.Equal(AppSettings.DefaultClipboardHistoryHotkey, s.ClipboardHistoryHotkey);
+        Assert.Equal(AppSettings.DefaultClipboardHistoryMaxEntries, s.ClipboardHistoryMaxEntries);
         Assert.Equal("", s.Language);
         Assert.False(s.CheckUpdates);   // opt-in; missing field must stay off
     }
@@ -47,10 +48,29 @@ public class SettingsStoreTests
             {
                 ClipboardHistoryEnabled = true,
                 ClipboardHistoryHotkey = "Alt+V",
+                ClipboardHistoryMaxEntries = 200,
             });
             var s = store.Load();
             Assert.True(s.ClipboardHistoryEnabled);
             Assert.Equal("Alt+V", s.ClipboardHistoryHotkey);
+            Assert.Equal(200, s.ClipboardHistoryMaxEntries);
+        }
+        finally { File.Delete(path); }
+    }
+
+    [Fact]
+    public void ClipboardHistoryMaxEntries_is_clamped_on_load_and_save()
+    {
+        var path = TempFile();
+        try
+        {
+            File.WriteAllText(path, """{"clipboardHistoryMaxEntries":999}""");
+            var loaded = new SettingsStore(path).Load();
+            Assert.Equal(AppSettings.AbsoluteMaxClipboardHistoryMaxEntries, loaded.ClipboardHistoryMaxEntries);
+
+            var store = new SettingsStore(path);
+            store.Save(new AppSettings { ClipboardHistoryMaxEntries = 0 });
+            Assert.Equal(AppSettings.DefaultClipboardHistoryMaxEntries, store.Load().ClipboardHistoryMaxEntries);
         }
         finally { File.Delete(path); }
     }
@@ -87,7 +107,7 @@ public class SettingsStoreTests
         var path = TempFile();
         File.WriteAllText(path, "{ not valid json");
         var s = new SettingsStore(path).Load();
-        Assert.Equal("Ctrl+Shift+8", s.Hotkey);
+        Assert.Equal(AppSettings.DefaultHotkey, s.Hotkey);
         File.Delete(path);
     }
 

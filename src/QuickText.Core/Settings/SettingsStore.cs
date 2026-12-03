@@ -17,13 +17,16 @@ public sealed class SettingsStore
         {
             if (!File.Exists(_path)) return new AppSettings();
             var json = File.ReadAllText(_path);
-            return JsonSerializer.Deserialize<AppSettings>(json, JsonConfig.Read) ?? new AppSettings();
+            var s = JsonSerializer.Deserialize<AppSettings>(json, JsonConfig.Read) ?? new AppSettings();
+            Normalize(s);
+            return s;
         }
         catch { return new AppSettings(); }
     }
 
     public void Save(AppSettings s)
     {
+        Normalize(s);
         var dir = Path.GetDirectoryName(_path)!;
         Directory.CreateDirectory(dir);
         var json = JsonSerializer.Serialize(s, JsonConfig.Write);
@@ -32,4 +35,8 @@ public sealed class SettingsStore
         if (File.Exists(_path)) File.Replace(tmp, _path, null);
         else File.Move(tmp, _path);
     }
+
+    private static void Normalize(AppSettings s) =>
+        s.ClipboardHistoryMaxEntries =
+            Clipboard.ClipboardHistoryStore.ClampMaxEntries(s.ClipboardHistoryMaxEntries);
 }

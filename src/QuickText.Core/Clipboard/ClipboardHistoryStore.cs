@@ -4,25 +4,45 @@ using QuickText.Core.Persistence;
 namespace QuickText.Core.Clipboard;
 
 /// <summary>Persists recent text clipboard entries next to machine settings.
-/// Bounds memory with a 3-day window, a 500-row cap, and a per-entry char ceiling.</summary>
+/// Bounds memory with a 3-day window, a configurable row cap (default 100, absolute max 300),
+/// and a per-entry char ceiling.</summary>
 public sealed class ClipboardHistoryStore
 {
-    public const int MaxEntries = 500;
+    public const int DefaultMaxEntries = 100;
+    /// <summary>Hard ceiling — settings and hand-edited JSON cannot go above this.</summary>
+    public const int AbsoluteMaxEntries = 300;
     /// <summary>Hard ceiling per entry so a huge paste cannot blow RAM or the JSON file.</summary>
     public const int MaxTextChars = 32 * 1024;
     private static readonly TimeSpan Retention = TimeSpan.FromDays(3);
 
     private readonly string _path;
+    private int _maxEntries;
     private List<ClipboardHistoryEntry> _items;
 
-    public ClipboardHistoryStore(string path)
+    public ClipboardHistoryStore(string path, int maxEntries = DefaultMaxEntries)
     {
         _path = path;
+        _maxEntries = ClampMaxEntries(maxEntries);
         _items = Load();
-        Prune(DateTime.UtcNow);
+        // Persist immediately when load-time prune drops rows (oversized / expired file).
+        if (Prune(DateTime.UtcNow)) Save();
     }
 
     public IReadOnlyList<ClipboardHistoryEntry> Items => _items;
+
+    public int MaxEntries => _maxEntries;
+
+    /// <summary>Clamp to 1..<see cref="AbsoluteMaxEntries"/>; non-positive → default.</summary>
+    public static int ClampMaxEntries(int value) =>
+        value <= 0 ? DefaultMaxEntries : Math.Clamp(value, 1, AbsoluteMaxEntries);
+
+    /// <summary>Live settings change: update the cap and rewrite the file if rows were dropped.</summary>
+    public void ApplyMaxEntries(int maxEntries)
+    {
+        _maxEntries = ClampMaxEntries(maxEntries);
+        if (Prune(DateTime.UtcNow))
+            Save();
+    }
 
     public void Record(string text, DateTime? utcNow = null)
     {
@@ -59,12 +79,15 @@ public sealed class ClipboardHistoryStore
         Save();
     }
 
-    private void Prune(DateTime utcNow)
+    /// <returns>True when at least one entry was removed.</returns>
+    private bool Prune(DateTime utcNow)
     {
+        var before = _items.Count;
         var cutoff = utcNow - Retention;
         _items.RemoveAll(i => i.CreatedUtc < cutoff);
-        if (_items.Count > MaxEntries)
-            _items.RemoveRange(MaxEntries, _items.Count - MaxEntries);
+        if (_items.Count > _maxEntries)
+            _items.RemoveRange(_maxEntries, _items.Count - _maxEntries);
+        return _items.Count != before;
     }
 
     private List<ClipboardHistoryEntry> Load()

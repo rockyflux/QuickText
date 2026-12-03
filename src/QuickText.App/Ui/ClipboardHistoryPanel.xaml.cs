@@ -60,7 +60,9 @@ public partial class ClipboardHistoryPanel : Window
     private void Reload()
     {
         var store = (Application.Current as App)?.ClipboardHistory
-                    ?? new ClipboardHistoryStore(Core.AppPaths.ClipboardHistoryPath);
+                    ?? new ClipboardHistoryStore(
+                        Core.AppPaths.ClipboardHistoryPath,
+                        AppState.Current.Settings.ClipboardHistoryMaxEntries);
         // Preview-only strings in the ListBox keep the visual tree small; full text stays on Row.
         var rows = store.Items.Select(e => new Row(e.Text, PreviewOf(e.Text))).ToList();
         ItemList.ItemsSource = rows;

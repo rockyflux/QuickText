@@ -74,18 +74,87 @@ public class ClipboardHistoryStoreTests
     }
 
     [Fact]
-    public void Record_caps_at_500()
+    public void Record_caps_at_configured_max_entries()
     {
         var path = TempFile();
         try
         {
-            var store = new ClipboardHistoryStore(path);
-            var t0 = new DateTime(2026, 11, 11, 0, 0, 0, DateTimeKind.Utc);
-            for (int i = 0; i < 501; i++)
+            var store = new ClipboardHistoryStore(path, maxEntries: 100);
+            var t0 = DateTime.UtcNow.AddMinutes(-101);
+            for (int i = 0; i < 101; i++)
                 store.Record($"item-{i}", t0.AddSeconds(i));
-            Assert.Equal(500, store.Items.Count);
-            Assert.Equal("item-500", store.Items[0].Text);
+            Assert.Equal(100, store.Items.Count);
+            Assert.Equal("item-100", store.Items[0].Text);
             Assert.DoesNotContain(store.Items, i => i.Text == "item-0");
+        }
+        finally { TryDelete(path); }
+    }
+
+    [Fact]
+    public void Constructor_clamps_above_absolute_max()
+    {
+        var path = TempFile();
+        try
+        {
+            var store = new ClipboardHistoryStore(path, maxEntries: 999);
+            Assert.Equal(ClipboardHistoryStore.AbsoluteMaxEntries, store.MaxEntries);
+            var t0 = DateTime.UtcNow.AddMinutes(-(ClipboardHistoryStore.AbsoluteMaxEntries + 5));
+            for (int i = 0; i < ClipboardHistoryStore.AbsoluteMaxEntries + 5; i++)
+                store.Record($"item-{i}", t0.AddSeconds(i));
+            Assert.Equal(ClipboardHistoryStore.AbsoluteMaxEntries, store.Items.Count);
+        }
+        finally { TryDelete(path); }
+    }
+
+    [Fact]
+    public void ApplyMaxEntries_prunes_existing_and_persists()
+    {
+        var path = TempFile();
+        try
+        {
+            var store = new ClipboardHistoryStore(path, maxEntries: 50);
+            // Relative to UtcNow so the 3-day window does not wipe the fixture on Apply/reload.
+            var t0 = DateTime.UtcNow.AddMinutes(-40);
+            for (int i = 0; i < 40; i++)
+                store.Record($"item-{i}", t0.AddSeconds(i));
+            Assert.Equal(40, store.Items.Count);
+
+            store.ApplyMaxEntries(10);
+            Assert.Equal(10, store.Items.Count);
+            Assert.Equal("item-39", store.Items[0].Text);
+
+            var again = new ClipboardHistoryStore(path, maxEntries: 10);
+            Assert.Equal(10, again.Items.Count);
+        }
+        finally { TryDelete(path); }
+    }
+
+    [Theory]
+    [InlineData(0, ClipboardHistoryStore.DefaultMaxEntries)]
+    [InlineData(-5, ClipboardHistoryStore.DefaultMaxEntries)]
+    [InlineData(1, 1)]
+    [InlineData(100, 100)]
+    [InlineData(300, 300)]
+    [InlineData(301, 300)]
+    public void ClampMaxEntries_bounds_input(int raw, int expected) =>
+        Assert.Equal(expected, ClipboardHistoryStore.ClampMaxEntries(raw));
+
+    [Fact]
+    public void Load_oversized_file_prunes_to_max_and_rewrites()
+    {
+        var path = TempFile();
+        try
+        {
+            var fat = new ClipboardHistoryStore(path, maxEntries: 50);
+            var t0 = DateTime.UtcNow.AddMinutes(-50);
+            for (int i = 0; i < 50; i++)
+                fat.Record($"item-{i}", t0.AddSeconds(i));
+
+            var trimmed = new ClipboardHistoryStore(path, maxEntries: 20);
+            Assert.Equal(20, trimmed.Items.Count);
+
+            var again = new ClipboardHistoryStore(path, maxEntries: 20);
+            Assert.Equal(20, again.Items.Count);
         }
         finally { TryDelete(path); }
     }
