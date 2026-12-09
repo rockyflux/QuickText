@@ -140,6 +140,7 @@
   <data name="Settings.OpenFolder"><value>Buka folder data</value></data>
   <data name="Settings.ChooseFolder"><value>Pilih folder</value></data>
   <data name="Tray.NewFromClipboard"><value>Baru dari clipboard</value></data>
+  <data name="Tray.ClipboardHistory"><value>Riwayat clipboard</value></data>
   <data name="Ctx.Edit"><value>Edit</value></data>
   <data name="Ctx.Copy"><value>Salin konten</value></data>
   <data name="Settings.AbbrBlacklist"><value>Nonaktifkan singkatan di proses ini</value></data>
@@ -341,6 +342,11 @@ Example:
   <data name="Settings.ClipboardHistoryMaxEntriesHint"><value>Default 100, up to 300. Older entries are dropped when over the limit.</value></data>
   <data name="Clipboard.Title"><value>Clipboard history</value></data>
   <data name="Clipboard.Empty"><value>No entries yet</value></data>
+  <data name="Clipboard.ShowTime"><value>Tampilkan waktu</value></data>
+  <data name="Clipboard.Time.JustNow"><value>Baru saja</value></data>
+  <data name="Clipboard.Time.MinutesAgo"><value>{0} menit lalu</value></data>
+  <data name="Clipboard.Time.HoursAgo"><value>{0} jam lalu</value></data>
+  <data name="Clipboard.Time.DaysAgo"><value>{0} hari lalu</value></data>
   <data name="Search.Hint.Clipboard"><value>Clipboard</value></data>
   <data name="Settings.NavAi"><value>AI</value></data>
   <data name="Settings.SectionAi"><value>AI</value></data>

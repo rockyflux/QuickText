@@ -1,6 +1,8 @@
 using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Controls.Primitives;
 using System.Windows.Input;
+using System.Windows.Media;
 using System.Windows.Threading;
 using QuickText.App.Interop;
 using QuickText.Core.Clipboard;
@@ -15,8 +17,10 @@ public partial class ClipboardHistoryPanel : Window
     private bool _settling;
     private int _summonId;
     private bool _sending;
+    private bool _pinned;
+    private bool _showTime;
 
-    private sealed record Row(string Text, string Preview);
+    private sealed record Row(string Text, string Preview, string Time);
 
     public ClipboardHistoryPanel()
     {
@@ -63,8 +67,13 @@ public partial class ClipboardHistoryPanel : Window
                     ?? new ClipboardHistoryStore(
                         Core.AppPaths.ClipboardHistoryPath,
                         AppState.Current.Settings.ClipboardHistoryMaxEntries);
+        var now = DateTime.UtcNow;
+        var loc = LocalizationService.Instance;
         // Preview-only strings in the ListBox keep the visual tree small; full text stays on Row.
-        var rows = store.Items.Select(e => new Row(e.Text, PreviewOf(e.Text))).ToList();
+        var rows = store.Items.Select(e => new Row(
+            e.Text,
+            PreviewOf(e.Text),
+            _showTime ? RelativeTime.Format(e.CreatedUtc, now, k => loc[k]) : "")).ToList();
         ItemList.ItemsSource = rows;
         bool empty = rows.Count == 0;
         EmptyText.Visibility = empty ? Visibility.Visible : Visibility.Collapsed;
@@ -144,6 +153,40 @@ public partial class ClipboardHistoryPanel : Window
         return true;
     }
 
+    private void OnTogglePin(object sender, RoutedEventArgs e)
+    {
+        _pinned = !_pinned;
+        // Same glyphs as SearchPanel: outline pin vs filled pin + accent tint.
+        PinButton.Foreground = (Brush)FindResource(_pinned ? "Brush.Accent" : "Brush.TextMuted");
+        PinButton.Content = _pinned ? "\uE840" : "\uE718";
+    }
+
+    private void OnChromeDrag(object sender, MouseButtonEventArgs e)
+    {
+        if (e.ButtonState != MouseButtonState.Pressed) return;
+        // Pin / show-time switch keep their own clicks (same idea as SearchPanel chrome).
+        if (IsInteractiveChromeSource(e.OriginalSource)) return;
+        try { DragMove(); }
+        catch { /* not draggable right now */ }
+    }
+
+    private static bool IsInteractiveChromeSource(object? source)
+    {
+        for (var d = source as DependencyObject; d != null; d = VisualTreeHelper.GetParent(d))
+        {
+            if (d is ButtonBase) return true;
+        }
+        return false;
+    }
+
+    private void OnShowTimeChanged(object sender, RoutedEventArgs e)
+    {
+        bool next = ShowTimeSwitch.IsChecked == true;
+        if (next == _showTime) return;
+        _showTime = next;
+        if (IsLoaded) Reload();
+    }
+
     private void OnListKeyDown(object sender, KeyEventArgs e)
     {
         if (e.Key == Key.Enter)
@@ -166,7 +209,8 @@ public partial class ClipboardHistoryPanel : Window
         _sending = true;
         try
         {
-            Hide();
+            var pinned = _pinned;
+            if (!pinned) Hide();
             var settings = AppState.Current.Settings;
             if (!PasteTarget.IsPasteable(_target)) _target = IntPtr.Zero;
             bool noTarget = _target == IntPtr.Zero;
@@ -182,6 +226,7 @@ public partial class ClipboardHistoryPanel : Window
                     if (noTarget && !settings.CopyToClipboardOnly)
                         (Application.Current as App)?.Notify(
                             LocalizationService.Instance["Msg.NoTarget"], warning: true);
+                    if (pinned) ReactivatePinned();
                 }), DispatcherPriority.Background);
                 return;
             }
@@ -191,20 +236,37 @@ public partial class ClipboardHistoryPanel : Window
                 PasteEngine.CopyText(row.Text);
                 (Application.Current as App)?.Notify(
                     LocalizationService.Instance["Msg.TargetLost"], warning: true);
+                if (pinned) ReactivatePinned();
             }
 
             ForegroundTarget.WhenForeground(_target, () =>
             {
                 if (!PasteEngine.Paste(row.Text, restore, autoSend))
                     CopyInstead();
+                else if (pinned)
+                    ReactivatePinned();
             }, CopyInstead);
         }
         finally { _sending = false; }
     }
 
+    private void ReactivatePinned() =>
+        System.Threading.Tasks.Task.Delay(160).ContinueWith(_ =>
+            Dispatcher.Invoke(() =>
+            {
+                if (!_pinned || !IsVisible) return;
+                NativeMethods.StealForeground(new System.Windows.Interop.WindowInteropHelper(this).Handle);
+                Activate();
+                if (ItemList.Items.Count > 0)
+                {
+                    ItemList.Focus();
+                    ItemList.ScrollIntoView(ItemList.SelectedItem);
+                }
+            }));
+
     private void OnDeactivated(object? sender, EventArgs e)
     {
         if (App.InSmoke || _settling) return;
-        Hide();
+        if (!_pinned) Hide();
     }
 }

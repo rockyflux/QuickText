@@ -19,26 +19,78 @@
                 <RowDefinition Height="Auto"/>
             </Grid.RowDefinitions>
 
-            <TextBlock Grid.Row="0" Margin="16,14,16,8"
-                       Text="{Binding [Clipboard.Title], Source={x:Static app:LocProxy.Instance}}"
-                       FontSize="14" FontWeight="SemiBold"
-                       Foreground="{DynamicResource Brush.TextPrimary}"/>
+            <!-- Title chrome drags the borderless window; pin stays clickable. -->
+            <Grid Grid.Row="0" Margin="16,10,10,8" Background="Transparent"
+                  MouseLeftButtonDown="OnChromeDrag">
+                <TextBlock Text="{Binding [Clipboard.Title], Source={x:Static app:LocProxy.Instance}}"
+                           FontSize="14" FontWeight="SemiBold" VerticalAlignment="Center"
+                           Cursor="SizeAll"
+                           Foreground="{DynamicResource Brush.TextPrimary}"/>
+                <Button x:Name="PinButton" Style="{StaticResource GhostIconButton}" FontSize="14"
+                        HorizontalAlignment="Right" VerticalAlignment="Center"
+                        AutomationProperties.Name="{Binding [Search.KeepOpen], Source={x:Static app:LocProxy.Instance}}"
+                        Content="&#xE718;" Click="OnTogglePin"
+                        ToolTip="{Binding [Search.KeepOpen], Source={x:Static app:LocProxy.Instance}}"/>
+            </Grid>
 
             <Grid Grid.Row="1" Margin="8,0,8,0">
                 <ListBox x:Name="ItemList" Background="Transparent" BorderThickness="0"
                          ScrollViewer.HorizontalScrollBarVisibility="Disabled"
                          ScrollViewer.VerticalScrollBarVisibility="Auto"
-                         ItemContainerStyle="{StaticResource DarkListItem}"
                          PreviewKeyDown="OnListKeyDown"
                          MouseLeftButtonUp="OnListClick"
                          MouseDoubleClick="OnListClick">
+                    <!-- Between DarkListItem (11,8 + 8,6) and the over-tight 8,3 pass. -->
+                    <ListBox.ItemContainerStyle>
+                        <Style TargetType="ListBoxItem">
+                            <Setter Property="Foreground" Value="{DynamicResource Brush.TextPrimary}"/>
+                            <Setter Property="FontFamily" Value="{StaticResource Font.Ui}"/>
+                            <Setter Property="FontSize" Value="13"/>
+                            <Setter Property="Margin" Value="0,1"/>
+                            <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+                            <Setter Property="Template">
+                                <Setter.Value>
+                                    <ControlTemplate TargetType="ListBoxItem">
+                                        <Border x:Name="b" Background="Transparent" CornerRadius="7"
+                                                Padding="10,5" SnapsToDevicePixels="True">
+                                            <ContentPresenter/>
+                                        </Border>
+                                        <ControlTemplate.Triggers>
+                                            <Trigger Property="IsMouseOver" Value="True">
+                                                <Setter TargetName="b" Property="Background" Value="{DynamicResource Brush.RowHover}"/>
+                                            </Trigger>
+                                            <Trigger Property="IsSelected" Value="True">
+                                                <Setter TargetName="b" Property="Background" Value="{DynamicResource Brush.RowSelected}"/>
+                                            </Trigger>
+                                        </ControlTemplate.Triggers>
+                                    </ControlTemplate>
+                                </Setter.Value>
+                            </Setter>
+                        </Style>
+                    </ListBox.ItemContainerStyle>
                     <ListBox.ItemTemplate>
                         <DataTemplate>
-                            <TextBlock Text="{Binding Preview}" TextWrapping="Wrap" MaxHeight="44"
-                                       TextTrimming="CharacterEllipsis" Margin="8,6"
-                                       FontFamily="{StaticResource Font.Ui}" FontSize="13"
-                                       Foreground="{DynamicResource Brush.TextPrimary}"
-                                       AutomationProperties.Name="{Binding Preview}"/>
+                            <StackPanel Margin="4,2">
+                                <TextBlock Text="{Binding Preview}" TextWrapping="Wrap" MaxHeight="44"
+                                           TextTrimming="CharacterEllipsis"
+                                           FontFamily="{StaticResource Font.Ui}" FontSize="13"
+                                           Foreground="{DynamicResource Brush.TextPrimary}"
+                                           AutomationProperties.Name="{Binding Preview}"/>
+                                <TextBlock Text="{Binding Time}" Margin="0,2,0,0"
+                                           FontFamily="{StaticResource Font.Ui}" FontSize="11"
+                                           Foreground="{DynamicResource Brush.TextFaint}">
+                                    <TextBlock.Style>
+                                        <Style TargetType="TextBlock">
+                                            <Setter Property="Visibility" Value="Visible"/>
+                                            <Style.Triggers>
+                                                <DataTrigger Binding="{Binding Time}" Value="">
+                                                    <Setter Property="Visibility" Value="Collapsed"/>
+                                                </DataTrigger>
+                                            </Style.Triggers>
+                                        </Style>
+                                    </TextBlock.Style>
+                                </TextBlock>
+                            </StackPanel>
                         </DataTemplate>
                     </ListBox.ItemTemplate>
                 </ListBox>
@@ -50,21 +102,31 @@
             </Grid>
 
             <Border Grid.Row="2" Background="{DynamicResource Brush.FooterBg}"
-                    CornerRadius="0,0,14,14" Padding="14,8">
-                <WrapPanel Orientation="Horizontal" Margin="0,0,0,-4">
-                    <StackPanel Orientation="Horizontal" Margin="0,0,16,4">
-                        <Border Style="{StaticResource HintKey}"><TextBlock Text="↑↓" Style="{StaticResource HintKeyText}"/></Border>
-                        <TextBlock Text="{Binding [Search.Hint.Nav], Source={x:Static app:LocProxy.Instance}}" Style="{StaticResource HintLabel}"/>
-                    </StackPanel>
-                    <StackPanel Orientation="Horizontal" Margin="0,0,16,4">
-                        <Border Style="{StaticResource HintKey}"><TextBlock Text="↵" Style="{StaticResource HintKeyText}"/></Border>
-                        <TextBlock Text="{Binding [Search.Hint.Send], Source={x:Static app:LocProxy.Instance}}" Style="{StaticResource HintLabel}"/>
-                    </StackPanel>
-                    <StackPanel Orientation="Horizontal" Margin="0,0,0,4">
-                        <Border Style="{StaticResource HintKey}"><TextBlock Text="esc" Style="{StaticResource HintKeyText}"/></Border>
-                        <TextBlock Text="{Binding [Search.Hint.Close], Source={x:Static app:LocProxy.Instance}}" Style="{StaticResource HintLabel}"/>
-                    </StackPanel>
-                </WrapPanel>
+                    CornerRadius="0,0,14,14" Padding="14,8"
+                    MouseLeftButtonDown="OnChromeDrag">
+                <Grid>
+                    <WrapPanel Orientation="Horizontal" Margin="0,0,0,-4" HorizontalAlignment="Left"
+                               VerticalAlignment="Center">
+                        <StackPanel Orientation="Horizontal" Margin="0,0,16,4">
+                            <Border Style="{StaticResource HintKey}"><TextBlock Text="↑↓" Style="{StaticResource HintKeyText}"/></Border>
+                            <TextBlock Text="{Binding [Search.Hint.Nav], Source={x:Static app:LocProxy.Instance}}" Style="{StaticResource HintLabel}"/>
+                        </StackPanel>
+                        <StackPanel Orientation="Horizontal" Margin="0,0,16,4">
+                            <Border Style="{StaticResource HintKey}"><TextBlock Text="↵" Style="{StaticResource HintKeyText}"/></Border>
+                            <TextBlock Text="{Binding [Search.Hint.Send], Source={x:Static app:LocProxy.Instance}}" Style="{StaticResource HintLabel}"/>
+                        </StackPanel>
+                        <StackPanel Orientation="Horizontal" Margin="0,0,0,4">
+                            <Border Style="{StaticResource HintKey}"><TextBlock Text="esc" Style="{StaticResource HintKeyText}"/></Border>
+                            <TextBlock Text="{Binding [Search.Hint.Close], Source={x:Static app:LocProxy.Instance}}" Style="{StaticResource HintLabel}"/>
+                        </StackPanel>
+                    </WrapPanel>
+                    <CheckBox x:Name="ShowTimeSwitch" Style="{StaticResource FooterSwitch}"
+                              HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0,0,4"
+                              Content="{Binding [Clipboard.ShowTime], Source={x:Static app:LocProxy.Instance}}"
+                              AutomationProperties.Name="{Binding [Clipboard.ShowTime], Source={x:Static app:LocProxy.Instance}}"
+                              ToolTip="{Binding [Clipboard.ShowTime], Source={x:Static app:LocProxy.Instance}}"
+                              Checked="OnShowTimeChanged" Unchecked="OnShowTimeChanged"/>
+                </Grid>
             </Border>
         </Grid>
     </Border>

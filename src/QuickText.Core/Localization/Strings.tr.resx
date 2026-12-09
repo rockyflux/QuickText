@@ -140,6 +140,7 @@
   <data name="Settings.OpenFolder"><value>Veri klasörünü aç</value></data>
   <data name="Settings.ChooseFolder"><value>Klasör seç</value></data>
   <data name="Tray.NewFromClipboard"><value>Panodan yeni</value></data>
+  <data name="Tray.ClipboardHistory"><value>Pano geçmişi</value></data>
   <data name="Ctx.Edit"><value>Düzenle</value></data>
   <data name="Ctx.Copy"><value>İçeriği kopyala</value></data>
   <data name="Settings.AbbrBlacklist"><value>Bu işlemlerde kısaltmaları devre dışı bırak</value></data>
@@ -341,6 +342,11 @@ Example:
   <data name="Settings.ClipboardHistoryMaxEntriesHint"><value>Default 100, up to 300. Older entries are dropped when over the limit.</value></data>
   <data name="Clipboard.Title"><value>Clipboard history</value></data>
   <data name="Clipboard.Empty"><value>No entries yet</value></data>
+  <data name="Clipboard.ShowTime"><value>Zamanı göster</value></data>
+  <data name="Clipboard.Time.JustNow"><value>Az önce</value></data>
+  <data name="Clipboard.Time.MinutesAgo"><value>{0} dk önce</value></data>
+  <data name="Clipboard.Time.HoursAgo"><value>{0} sa önce</value></data>
+  <data name="Clipboard.Time.DaysAgo"><value>{0} gün önce</value></data>
   <data name="Search.Hint.Clipboard"><value>Clipboard</value></data>
   <data name="Settings.NavAi"><value>AI</value></data>
   <data name="Settings.SectionAi"><value>AI</value></data>

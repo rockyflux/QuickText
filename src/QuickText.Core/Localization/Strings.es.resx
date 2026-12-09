@@ -140,6 +140,7 @@
   <data name="Settings.OpenFolder"><value>Abrir carpeta de datos</value></data>
   <data name="Settings.ChooseFolder"><value>Elegir carpeta</value></data>
   <data name="Tray.NewFromClipboard"><value>Nuevo desde el portapapeles</value></data>
+  <data name="Tray.ClipboardHistory"><value>Histororial del portapapeles</value></data>
   <data name="Ctx.Edit"><value>Editar</value></data>
   <data name="Ctx.Copy"><value>Copiar contenido</value></data>
   <data name="Settings.AbbrBlacklist"><value>Desactivar abreviaturas en estos procesos</value></data>
@@ -341,6 +342,11 @@ Example:
   <data name="Settings.ClipboardHistoryMaxEntriesHint"><value>Default 100, up to 300. Older entries are dropped when over the limit.</value></data>
   <data name="Clipboard.Title"><value>Clipboard history</value></data>
   <data name="Clipboard.Empty"><value>No entries yet</value></data>
+  <data name="Clipboard.ShowTime"><value>Mostrar hora</value></data>
+  <data name="Clipboard.Time.JustNow"><value>Ahora mismo</value></data>
+  <data name="Clipboard.Time.MinutesAgo"><value>hace {0} min</value></data>
+  <data name="Clipboard.Time.HoursAgo"><value>hace {0} h</value></data>
+  <data name="Clipboard.Time.DaysAgo"><value>hace {0} d</value></data>
   <data name="Search.Hint.Clipboard"><value>Clipboard</value></data>
   <data name="Settings.NavAi"><value>AI</value></data>
   <data name="Settings.SectionAi"><value>AI</value></data>

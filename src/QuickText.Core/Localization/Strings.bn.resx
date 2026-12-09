@@ -140,6 +140,7 @@
   <data name="Settings.OpenFolder"><value>ডেটা ফোল্ডার খুলুন</value></data>
   <data name="Settings.ChooseFolder"><value>ফোল্ডার বাছাই করুন</value></data>
   <data name="Tray.NewFromClipboard"><value>ক্লিপবোর্ড থেকে নতুন</value></data>
+  <data name="Tray.ClipboardHistory"><value>ক্লিপবোর্ড ইতিহাস</value></data>
   <data name="Ctx.Edit"><value>সম্পাদনা</value></data>
   <data name="Ctx.Copy"><value>বিষয়বস্তু কপি করুন</value></data>
   <data name="Settings.AbbrBlacklist"><value>এই প্রসেসগুলোতে সংক্ষিপ্ত রূপ নিষ্ক্রিয় করুন</value></data>
@@ -341,6 +342,11 @@ Example:
   <data name="Settings.ClipboardHistoryMaxEntriesHint"><value>Default 100, up to 300. Older entries are dropped when over the limit.</value></data>
   <data name="Clipboard.Title"><value>Clipboard history</value></data>
   <data name="Clipboard.Empty"><value>No entries yet</value></data>
+  <data name="Clipboard.ShowTime"><value>সময় দেখান</value></data>
+  <data name="Clipboard.Time.JustNow"><value>এইমাত্র</value></data>
+  <data name="Clipboard.Time.MinutesAgo"><value>{0} মিনিট আগে</value></data>
+  <data name="Clipboard.Time.HoursAgo"><value>{0} ঘণ্টা আগে</value></data>
+  <data name="Clipboard.Time.DaysAgo"><value>{0} দিন আগে</value></data>
   <data name="Search.Hint.Clipboard"><value>Clipboard</value></data>
   <data name="Settings.NavAi"><value>AI</value></data>
   <data name="Settings.SectionAi"><value>AI</value></data>

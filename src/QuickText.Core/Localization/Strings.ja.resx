@@ -140,6 +140,7 @@
   <data name="Settings.OpenFolder"><value>データフォルダーを開く</value></data>
   <data name="Settings.ChooseFolder"><value>フォルダーを選択</value></data>
   <data name="Tray.NewFromClipboard"><value>クリップボードから新規</value></data>
+  <data name="Tray.ClipboardHistory"><value>クリップボード履歴</value></data>
   <data name="Ctx.Edit"><value>この項目を編集</value></data>
   <data name="Ctx.Copy"><value>内容をコピー</value></data>
   <data name="Settings.AbbrBlacklist"><value>これらのプロセスで略語を無効化</value></data>
@@ -341,6 +342,11 @@ Example:
   <data name="Settings.ClipboardHistoryMaxEntriesHint"><value>既定 100、最大 300。超えた古い項目は削除されます。</value></data>
   <data name="Clipboard.Title"><value>クリップボード履歴</value></data>
   <data name="Clipboard.Empty"><value>まだありません</value></data>
+  <data name="Clipboard.ShowTime"><value>時刻を表示</value></data>
+  <data name="Clipboard.Time.JustNow"><value>たった今</value></data>
+  <data name="Clipboard.Time.MinutesAgo"><value>{0}分前</value></data>
+  <data name="Clipboard.Time.HoursAgo"><value>{0}時間前</value></data>
+  <data name="Clipboard.Time.DaysAgo"><value>{0}日前</value></data>
   <data name="Search.Hint.Clipboard"><value>履歴</value></data>
   <data name="Settings.NavAi"><value>AI</value></data>
   <data name="Settings.SectionAi"><value>AI</value></data>

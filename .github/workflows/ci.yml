@@ -28,7 +28,7 @@ jobs:
       # Do NOT add --nologo here: the .NET 10 SDK doesn't claim that option yet, so it gets forwarded
       # verbatim to the test app and kills the run (exit 5) before a single test is seen.
       - name: Test (Core)
-        run: dotnet test --project tests/QuickText.Core.Tests -c Release --minimum-expected-tests 326
+        run: dotnet test --project tests/QuickText.Core.Tests -c Release --minimum-expected-tests 331
       - name: Build (App)
         run: dotnet build src/QuickText.App -c Release --nologo
       - name: Smoke (parse every window's XAML)
@@ -242,24 +242,5 @@ jobs:
           fi
           echo "release ${tag} 已发布，releases/latest 指向它"
 
-      # --- winget ------------------------------------------------------------------------------
-      # 清单不归这个仓管，归 rockbenben/winget-manifests：那边的 apps.json 是唯一源，
-      # 巡检到新发版就重生成 manifest、往 winget-pkgs 开 PR。这个仓只管把发版发出去。
-      #
-      # 不要再在这里直接提交一份 manifest。两条路都往 winget-pkgs 开同一个包的 PR，
-      # 第二个会被当重复拒掉，看起来就像「winget 坏了」。要改清单，改 apps.json 里那一项。
-      # 原来的 wingetcreate update ... --submit 那段已经删掉了，原因就是这个。
-      #
-      # 清单只挂自包含 zip（不挂 *-setup.exe）。winget 按架构 / 安装器类型 / 范围 / 语言挑安装包，
-      # 「带不带 .NET 运行时」不在这些维度里；一份清单里塞两份构建，用户选不到第二份。
-      # 裸 QuickText.exe 文件名没有版本号，winget 要求每个版本的安装包 URL 唯一；setup
-      # 若以后要进 winget，须在 rockbenben/winget-manifests 的 apps.json 改，不要在本仓重复开 PR。
-      # 选自包含而不是依赖本机运行时，是因为 winget 的承诺就是「一条命令就能跑」；缺运行时
-      # 表现成「装上了却打不开」，比下载大一点更难查。
-      # 以后若要改成小包（可逆，用户下次 winget upgrade 就会跟上）：把清单指到
-      # -needs-dotnet10 的 zip，并加上
-      #   Dependencies: { PackageDependencies: [ { PackageIdentifier: Microsoft.DotNet.DesktopRuntime.10 } ] }
-      # （源里已有该依赖；依赖处理已不是实验特性，但用户机上的旧 winget 仍可能不一样。）
-      #
-      # 首次收录也走流水线的 PR：上游还没有这个包的 manifest 时，它被当作「新包」，流水线会开
-      # 那个 PR。但社区仓对新包有额外校验，第一次可能要人工跟一下。
+      # winget / Scoop packaging stays outside this repo (see AGENTS.md). Do not open
+      # duplicate winget-pkgs PRs from here — they get rejected as duplicates.

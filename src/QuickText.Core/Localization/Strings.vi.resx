@@ -140,6 +140,7 @@
   <data name="Settings.OpenFolder"><value>Mở thư mục dữ liệu</value></data>
   <data name="Settings.ChooseFolder"><value>Chọn thư mục</value></data>
   <data name="Tray.NewFromClipboard"><value>Tạo từ bộ nhớ tạm</value></data>
+  <data name="Tray.ClipboardHistory"><value>Lịch sử bộ nhớ tạm</value></data>
   <data name="Ctx.Edit"><value>Chỉnh sửa</value></data>
   <data name="Ctx.Copy"><value>Sao chép nội dung</value></data>
   <data name="Settings.AbbrBlacklist"><value>Tắt viết tắt trong các tiến trình này</value></data>
@@ -341,6 +342,11 @@ Example:
   <data name="Settings.ClipboardHistoryMaxEntriesHint"><value>Default 100, up to 300. Older entries are dropped when over the limit.</value></data>
   <data name="Clipboard.Title"><value>Clipboard history</value></data>
   <data name="Clipboard.Empty"><value>No entries yet</value></data>
+  <data name="Clipboard.ShowTime"><value>Hiện thời gian</value></data>
+  <data name="Clipboard.Time.JustNow"><value>Vừa xong</value></data>
+  <data name="Clipboard.Time.MinutesAgo"><value>{0} phút trước</value></data>
+  <data name="Clipboard.Time.HoursAgo"><value>{0} giờ trước</value></data>
+  <data name="Clipboard.Time.DaysAgo"><value>{0} ngày trước</value></data>
   <data name="Search.Hint.Clipboard"><value>Clipboard</value></data>
   <data name="Settings.NavAi"><value>AI</value></data>
   <data name="Settings.SectionAi"><value>AI</value></data>

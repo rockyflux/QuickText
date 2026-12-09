@@ -191,6 +191,7 @@
   <data name="Settings.OpenFolder"><value>打开数据文件夹</value></data>
   <data name="Settings.ChooseFolder"><value>选择文件夹</value></data>
   <data name="Tray.NewFromClipboard"><value>从剪贴板新建</value></data>
+  <data name="Tray.ClipboardHistory"><value>剪贴板历史</value></data>
   <data name="Ctx.Edit"><value>编辑此条</value></data>
   <data name="Ctx.Copy"><value>复制内容</value></data>
   <data name="Settings.AbbrBlacklist"><value>在这些进程中禁用文本指令</value></data>
@@ -322,6 +323,11 @@ index.json 路径：{1}
   <data name="Settings.ClipboardHistoryMaxEntriesHint"><value>默认 100，最多 300。超出时丢弃更早的记录。</value></data>
   <data name="Clipboard.Title"><value>剪贴板历史</value></data>
   <data name="Clipboard.Empty"><value>暂无记录</value></data>
+  <data name="Clipboard.ShowTime"><value>显示时间</value></data>
+  <data name="Clipboard.Time.JustNow"><value>刚刚</value></data>
+  <data name="Clipboard.Time.MinutesAgo"><value>{0}分钟前</value></data>
+  <data name="Clipboard.Time.HoursAgo"><value>{0}小时前</value></data>
+  <data name="Clipboard.Time.DaysAgo"><value>{0}天前</value></data>
   <data name="Search.Hint.Clipboard"><value>剪贴板</value></data>
   <data name="Settings.FollowSystem"><value>跟随系统</value></data>
   <data name="Msg.HotkeyTaken"><value>「{0}」已被其它程序占用，面板呼不出来。请在设置里换一个热键。</value></data>

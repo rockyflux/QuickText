@@ -140,6 +140,7 @@
   <data name="Settings.OpenFolder"><value>فتح مجلد البيانات</value></data>
   <data name="Settings.ChooseFolder"><value>اختيار مجلد</value></data>
   <data name="Tray.NewFromClipboard"><value>جديد من الحافظة</value></data>
+  <data name="Tray.ClipboardHistory"><value>سجل الحافظة</value></data>
   <data name="Ctx.Edit"><value>تحرير</value></data>
   <data name="Ctx.Copy"><value>نسخ المحتوى</value></data>
   <data name="Settings.AbbrBlacklist"><value>تعطيل الاختصارات في هذه العمليات</value></data>
@@ -341,6 +342,11 @@ Example:
   <data name="Settings.ClipboardHistoryMaxEntriesHint"><value>Default 100, up to 300. Older entries are dropped when over the limit.</value></data>
   <data name="Clipboard.Title"><value>Clipboard history</value></data>
   <data name="Clipboard.Empty"><value>No entries yet</value></data>
+  <data name="Clipboard.ShowTime"><value>إظهار الوقت</value></data>
+  <data name="Clipboard.Time.JustNow"><value>الآن</value></data>
+  <data name="Clipboard.Time.MinutesAgo"><value>منذ {0} دقيقة</value></data>
+  <data name="Clipboard.Time.HoursAgo"><value>منذ {0} ساعة</value></data>
+  <data name="Clipboard.Time.DaysAgo"><value>منذ {0} يوم</value></data>
   <data name="Search.Hint.Clipboard"><value>Clipboard</value></data>
   <data name="Settings.NavAi"><value>AI</value></data>
   <data name="Settings.SectionAi"><value>AI</value></data>

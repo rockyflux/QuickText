@@ -58,14 +58,15 @@ public partial class FloatingBallWindow : Window
         ((MenuItem)menu.Items[2]).Header = loc["Tray.OpenCategories"];
         ((MenuItem)menu.Items[3]).Header = loc["Tray.OpenSkills"];
         ((MenuItem)menu.Items[4]).Header = loc["Tray.NewFromClipboard"];
-        ((MenuItem)menu.Items[5]).Header = loc["Tray.Settings"];
-        var pauseItem = (MenuItem)menu.Items[6];
+        ((MenuItem)menu.Items[5]).Header = loc["Tray.ClipboardHistory"];
+        ((MenuItem)menu.Items[6]).Header = loc["Tray.Settings"];
+        var pauseItem = (MenuItem)menu.Items[7];
         pauseItem.Header = loc[paused ? "Tray.ResumeAbbr" : "Tray.PauseAbbr"];
         if (pauseItem.Icon is TextBlock ico)
             ico.Text = paused ? "\uE768" : "\uE769";
-        // Items[7] = separator; [8] = hide ball; [9] = separator; [10] = Exit.
-        ((MenuItem)menu.Items[8]).Header = loc["Tray.HideFloatBall"];
-        ((MenuItem)menu.Items[10]).Header = loc["Tray.Exit"];
+        // Items[8] = separator; [9] = hide ball; [10] = separator; [11] = Exit.
+        ((MenuItem)menu.Items[9]).Header = loc["Tray.HideFloatBall"];
+        ((MenuItem)menu.Items[11]).Header = loc["Tray.Exit"];
     }
 
     private void OnMenuOpened(object sender, RoutedEventArgs e) => ApplyMenuLabels();
@@ -148,6 +149,7 @@ public partial class FloatingBallWindow : Window
     private void OnOpenCategoryManager(object s, RoutedEventArgs e) => AppHost.OpenCategoryManagerFromMenu();
     private void OnOpenSkills(object s, RoutedEventArgs e) => AppHost.OpenSkillsFromMenu();
     private void OnNewFromClipboard(object s, RoutedEventArgs e) => AppHost.NewFromClipboardFromMenu();
+    private void OnOpenClipboardHistory(object s, RoutedEventArgs e) => AppHost.OpenClipboardHistoryFromMenu();
     private void OnSettings(object s, RoutedEventArgs e) => AppHost.OpenSettingsFromMenu();
     private void OnTogglePause(object s, RoutedEventArgs e) => AppHost.TogglePauseFromMenu();
     private void OnHide(object s, RoutedEventArgs e) => AppHost.HideFloatBall();

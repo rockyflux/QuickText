@@ -614,18 +614,19 @@ public partial class App : Application
         ((MenuItem)menu.Items[2]).Header = loc["Tray.OpenCategories"];
         ((MenuItem)menu.Items[3]).Header = loc["Tray.OpenSkills"];
         ((MenuItem)menu.Items[4]).Header = loc["Tray.NewFromClipboard"];
-        ((MenuItem)menu.Items[5]).Header = loc["Tray.Settings"];
-        var pauseItem = (MenuItem)menu.Items[6];
+        ((MenuItem)menu.Items[5]).Header = loc["Tray.ClipboardHistory"];
+        ((MenuItem)menu.Items[6]).Header = loc["Tray.Settings"];
+        var pauseItem = (MenuItem)menu.Items[7];
         pauseItem.Header = loc[paused ? "Tray.ResumeAbbr" : "Tray.PauseAbbr"];
         // The icon follows the ACTION: offering "resume" while still showing the pause bars
         // contradicted the label one pixel away. E769 pause, E768 play.
         if (pauseItem.Icon is System.Windows.Controls.TextBlock ico)
             ico.Text = paused ? "\uE768" : "\uE769";
-        // Items[7] = separator; [8] = show floating ball (only while session-hidden); [9] = Exit.
-        var showBall = (MenuItem)menu.Items[8];
+        // Items[8] = separator; [9] = show floating ball (only while session-hidden); [10] = Exit.
+        var showBall = (MenuItem)menu.Items[9];
         showBall.Header = loc["Tray.ShowFloatBall"];
         showBall.Visibility = _floatBallHidden ? Visibility.Visible : Visibility.Collapsed;
-        ((MenuItem)menu.Items[9]).Header = loc["Tray.Exit"];
+        ((MenuItem)menu.Items[10]).Header = loc["Tray.Exit"];
         _tray.ToolTipText = paused ? loc["App.Name"] + " — " + loc["Tray.PausedTip"] : loc["App.Name"];
         _floatBall?.ApplyMenuLabels();
     }
@@ -1527,7 +1528,8 @@ public partial class App : Application
 
     private void ShowClipboardHistory(bool toggle = true)
     {
-        if (!AppState.Current.Settings.ClipboardHistoryEnabled) return;
+        // Menu / hotkey can open the list even when recording is off; the watcher still
+        // respects ClipboardHistoryEnabled.
         if (toggle && _clipboardPanel is { IsVisible: true } open)
         {
             open.Hide();
@@ -1542,6 +1544,7 @@ public partial class App : Application
     private void OnOpenManager(object s, RoutedEventArgs e) => ShowSingleton(() => new ManagerWindow());
     private void OnOpenCategoryManager(object s, RoutedEventArgs e) => ShowSingleton(() => new CategoryManagerWindow());
     private void OnOpenSkills(object s, RoutedEventArgs e) => ShowSingleton(() => new SkillsWindow());
+    private void OnOpenClipboardHistory(object s, RoutedEventArgs e) => ShowClipboardHistory(toggle: false);
     private void OnShowFloatBall(object s, RoutedEventArgs e) => ShowFloatBall();
 
     /// <summary>Double-clicking the tray icon opens search — the app's primary action, and the same
@@ -1562,6 +1565,7 @@ public partial class App : Application
     internal void OpenCategoryManagerFromMenu() => ShowSingleton(() => new CategoryManagerWindow());
     internal void OpenSkillsFromMenu() => ShowSingleton(() => new SkillsWindow());
     internal void NewFromClipboardFromMenu() => OnNewFromClipboard(this, new RoutedEventArgs());
+    internal void OpenClipboardHistoryFromMenu() => ShowClipboardHistory(toggle: false);
     internal void OpenSettingsFromMenu() => OnSettings(this, new RoutedEventArgs());
     internal void TogglePauseFromMenu() => OnTogglePause(this, new RoutedEventArgs());
     internal void ExitFromMenu() => OnExit(this, new RoutedEventArgs());

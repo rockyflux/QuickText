@@ -140,6 +140,7 @@
   <data name="Settings.OpenFolder"><value>데이터 폴더 열기</value></data>
   <data name="Settings.ChooseFolder"><value>폴더 선택</value></data>
   <data name="Tray.NewFromClipboard"><value>클립보드에서 새로 만들기</value></data>
+  <data name="Tray.ClipboardHistory"><value>클립보드 기록</value></data>
   <data name="Ctx.Edit"><value>편집</value></data>
   <data name="Ctx.Copy"><value>내용 복사</value></data>
   <data name="Settings.AbbrBlacklist"><value>이 프로세스에서 약어 사용 안 함</value></data>
@@ -341,6 +342,11 @@ Example:
   <data name="Settings.ClipboardHistoryMaxEntriesHint"><value>기본 100, 최대 300. 초과 시 오래된 항목부터 삭제됩니다.</value></data>
   <data name="Clipboard.Title"><value>클립보드 기록</value></data>
   <data name="Clipboard.Empty"><value>기록이 없습니다</value></data>
+  <data name="Clipboard.ShowTime"><value>시간 표시</value></data>
+  <data name="Clipboard.Time.JustNow"><value>방금</value></data>
+  <data name="Clipboard.Time.MinutesAgo"><value>{0}분 전</value></data>
+  <data name="Clipboard.Time.HoursAgo"><value>{0}시간 전</value></data>
+  <data name="Clipboard.Time.DaysAgo"><value>{0}일 전</value></data>
   <data name="Search.Hint.Clipboard"><value>클립보드</value></data>
   <data name="Settings.NavAi"><value>AI</value></data>
   <data name="Settings.SectionAi"><value>AI</value></data>

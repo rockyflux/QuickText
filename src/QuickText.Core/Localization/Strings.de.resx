@@ -140,6 +140,7 @@
   <data name="Settings.OpenFolder"><value>Datenordner öffnen</value></data>
   <data name="Settings.ChooseFolder"><value>Ordner auswählen</value></data>
   <data name="Tray.NewFromClipboard"><value>Neu aus Zwischenablage</value></data>
+  <data name="Tray.ClipboardHistory"><value>Zwischenablageverlauf</value></data>
   <data name="Ctx.Edit"><value>Bearbeiten</value></data>
   <data name="Ctx.Copy"><value>Inhalt kopieren</value></data>
   <data name="Settings.AbbrBlacklist"><value>Kürzel in diesen Prozessen deaktivieren</value></data>
@@ -341,6 +342,11 @@ Example:
   <data name="Settings.ClipboardHistoryMaxEntriesHint"><value>Default 100, up to 300. Older entries are dropped when over the limit.</value></data>
   <data name="Clipboard.Title"><value>Clipboard history</value></data>
   <data name="Clipboard.Empty"><value>No entries yet</value></data>
+  <data name="Clipboard.ShowTime"><value>Zeit anzeigen</value></data>
+  <data name="Clipboard.Time.JustNow"><value>Gerade eben</value></data>
+  <data name="Clipboard.Time.MinutesAgo"><value>vor {0} Minuten</value></data>
+  <data name="Clipboard.Time.HoursAgo"><value>vor {0} Stunden</value></data>
+  <data name="Clipboard.Time.DaysAgo"><value>vor {0} Tagen</value></data>
   <data name="Search.Hint.Clipboard"><value>Clipboard</value></data>
   <data name="Settings.NavAi"><value>AI</value></data>
   <data name="Settings.SectionAi"><value>AI</value></data>

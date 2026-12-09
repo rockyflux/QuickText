@@ -90,6 +90,7 @@ dotnet publish src/QuickText.App -c Release -p:PublishProfile=win-x64-needs-dotn
 - Hosted releases and the in-app updater target **GitHub Releases** (see `UpdateService`). Updater still fetches the self-contained **zip**, not the setup exe. A green local build does not prove the release page has every asset users download.
 - Do not add Dependabot. Before a public/shared release, check outdated/vulnerable packages manually (`dotnet list package --outdated`, `dotnet list package --vulnerable --include-transitive`) and review Action major bumps in the workflow pins.
 - Do not add a winget publish step in this repo. Public winget packaging, if used at all, lives outside this tree (historically `rockbenben/winget-manifests`); winget stays on the self-contained zip unless that external manifest is changed. A second manifest PR duplicates and gets rejected.
+- Scoop packaging also stays outside this tree: personal bucket [`rockyflux/scoop-bucket`](https://github.com/rockyflux/scoop-bucket) (`quicktext` → self-contained zip + `SHA256SUMS.txt` autoupdate). Do not add Scoop publish CI here; after a new `v*` release, bump/check the bucket manifest (or `scoop update` / checkver) separately.
 - Do not push, create a tag, publish a release, or edit published assets without explicit maintainer approval. A local commit is not a release.
 
 ## 7. Working with the tree

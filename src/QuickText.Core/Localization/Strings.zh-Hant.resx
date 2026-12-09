@@ -140,6 +140,7 @@
   <data name="Settings.OpenFolder"><value>開啟資料夾</value></data>
   <data name="Settings.ChooseFolder"><value>選擇資料夾</value></data>
   <data name="Tray.NewFromClipboard"><value>從剪貼簿新增</value></data>
+  <data name="Tray.ClipboardHistory"><value>剪貼簿歷史</value></data>
   <data name="Ctx.Edit"><value>編輯此條</value></data>
   <data name="Ctx.Copy"><value>複製內容</value></data>
   <data name="Settings.AbbrBlacklist"><value>在這些處理程序中停用縮寫</value></data>
@@ -341,6 +342,11 @@
   <data name="Settings.ClipboardHistoryMaxEntriesHint"><value>預設 100，最多 300。超出時丟棄更早的記錄。</value></data>
   <data name="Clipboard.Title"><value>剪貼簿歷史</value></data>
   <data name="Clipboard.Empty"><value>暫無記錄</value></data>
+  <data name="Clipboard.ShowTime"><value>顯示時間</value></data>
+  <data name="Clipboard.Time.JustNow"><value>剛剛</value></data>
+  <data name="Clipboard.Time.MinutesAgo"><value>{0}分鐘前</value></data>
+  <data name="Clipboard.Time.HoursAgo"><value>{0}小時前</value></data>
+  <data name="Clipboard.Time.DaysAgo"><value>{0}天前</value></data>
   <data name="Search.Hint.Clipboard"><value>剪貼簿</value></data>
   <data name="Settings.NavAi"><value>AI 設定</value></data>
   <data name="Settings.SectionAi"><value>AI</value></data>

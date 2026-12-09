@@ -25,6 +25,13 @@
 
 未签名：SmartScreen 点**更多信息 → 仍要运行**。
 
+或用 [Scoop](https://scoop.sh)：
+
+```powershell
+scoop bucket add rockyflux https://github.com/rockyflux/scoop-bucket
+scoop install rockyflux/quicktext
+```
+
 ## 上手
 
 1. 双击 `QuickText.exe`（托盘常驻，首次带示例库）

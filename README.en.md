@@ -25,6 +25,13 @@ Site: [rockyflux.github.io/QuickText](https://rockyflux.github.io/QuickText/) ·
 
 Unsigned: SmartScreen → **More info → Run anyway**.
 
+Or install with [Scoop](https://scoop.sh):
+
+```powershell
+scoop bucket add rockyflux https://github.com/rockyflux/scoop-bucket
+scoop install rockyflux/quicktext
+```
+
 ## Quick start
 
 1. Double-click `QuickText.exe` (stays in the tray; first run seeds a starter library)
