@@ -243,12 +243,16 @@
   <data name="Settings.PortableRestart"><value>Mode portabel diubah — mulai ulang untuk menerapkan. Pindahkan pustaka teks Anda dengan Ekspor / Impor cadangan.</value></data>
   <data name="Settings.PortableFailed"><value>Tidak bisa menulis di samping aplikasi (mungkin di lokasi baca-saja seperti Program Files). Mode portabel butuh aplikasi di tempat yang bisa ditulis, seperti USB.</value></data>
   <data name="Settings.CheckUpdates"><value>Periksa pembaruan saat mulai</value></data>
-  <data name="Settings.CheckUpdatesHint"><value>Saat aktif, aplikasi menghubungi GitHub sekali saat mulai untuk memeriksa dan mengunduh versi yang lebih baru ke disk lokal. Tidak mengganti program yang sedang berjalan; seperti generate AI, ini akses jaringan opsional.</value></data>
+  <data name="Settings.CheckUpdatesHint"><value>Aktif secara default. Saat mulai, aplikasi menghubungi GitHub untuk memeriksa dan mengunduh versi yang lebih baru; Anda mengonfirmasi instalasi dan mulai ulang. Dapat dimatikan kapan saja. Generate AI tetap opsional.</value></data>
   <data name="Settings.CheckNow"><value>Periksa sekarang</value></data>
   <data name="Msg.UpToDate"><value>Anda memakai versi terbaru.</value></data>
   <data name="Msg.UpdateCheckFailed"><value>Gagal memeriksa pembaruan. Coba lagi nanti.</value></data>
   <data name="Msg.UpdateVerifyFailed"><value>Berkas yang diunduh tidak cocok dengan checksums yang dipublikasikan, jadi dibuang. Silakan coba lagi nanti.</value></data>
-  <data name="Msg.UpdateReady"><value>Versi {0} sudah siap. Program baru ada di {1}. Tutup program yang sedang berjalan lalu salin yang baru di atasnya untuk memperbarui.</value></data>
+  <data name="Msg.UpdateReady"><value>Versi {0} sudah siap. Instal dan mulai ulang sekarang?</value></data>
+  <data name="Msg.UpdateReadyBalloon"><value>Versi {0} sudah siap — klik untuk menginstal dan mulai ulang</value></data>
+  <data name="Msg.UpdateInstall"><value>Instal dan mulai ulang</value></data>
+  <data name="Msg.UpdateLater"><value>Nanti</value></data>
+  <data name="Msg.UpdateApplyFailed"><value>Tidak dapat mengganti program yang sedang berjalan (izin tulis mungkin tidak ada). Program baru masih di: {0}</value></data>
   <data name="Manager.UnsavedConfirm"><value>Ada perubahan yang belum disimpan. Simpan?</value></data>
   <data name="Manager.DontSave"><value>Jangan simpan</value></data>
   <data name="Msg.HotkeyInvalid" xml:space="preserve"><value>{0} bukan pintasan yang valid — atur yang baru di Pengaturan.</value></data>

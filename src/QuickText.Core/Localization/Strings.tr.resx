@@ -243,12 +243,16 @@
   <data name="Settings.PortableRestart"><value>Taşınabilir mod değiştirildi — uygulamak için yeniden başlatın. Metin kitaplığınızı Yedeği dışa/içe aktar ile taşıyın.</value></data>
   <data name="Settings.PortableFailed"><value>Uygulamanın yanına yazılamıyor (Program Files gibi salt okunur bir konumda olabilir). Taşınabilir mod, uygulamanın USB bellek gibi yazılabilir bir yerde olmasını gerektirir.</value></data>
   <data name="Settings.CheckUpdates"><value>Başlangıçta güncellemeleri denetle</value></data>
-  <data name="Settings.CheckUpdatesHint"><value>Açıldığında uygulama, başlangıçta bir kez GitHub'a bağlanarak daha yeni bir sürümü denetler ve yerel diske indirir. Çalışan programın yerini almaz; AI üretimi gibi isteğe bağlı ağ erişimidir.</value></data>
+  <data name="Settings.CheckUpdatesHint"><value>Varsayılan olarak açık. Başlangıçta uygulama GitHub'a bağlanarak daha yeni bir sürümü denetler ve indirir; kurulumu ve yeniden başlatmayı siz onaylarsınız. İstediğiniz zaman kapatabilirsiniz. AI üretimi isteğe bağlı kalır.</value></data>
   <data name="Settings.CheckNow"><value>Şimdi denetle</value></data>
   <data name="Msg.UpToDate"><value>En son sürümü kullanıyorsunuz.</value></data>
   <data name="Msg.UpdateCheckFailed"><value>Güncellemeler denetlenemedi. Daha sonra tekrar deneyin.</value></data>
   <data name="Msg.UpdateVerifyFailed"><value>İndirilen dosya yayımlanan sağlama toplamıyla eşleşmediği için silindi. Lütfen daha sonra yeniden deneyin.</value></data>
-  <data name="Msg.UpdateReady"><value>{0} sürümü hazır. Yeni program {1} konumunda. Güncellemek için çalışan programı kapatın ve yeni programı üzerine kopyalayın.</value></data>
+  <data name="Msg.UpdateReady"><value>{0} sürümü hazır. Şimdi kurup yeniden başlatılsın mı?</value></data>
+  <data name="Msg.UpdateReadyBalloon"><value>{0} sürümü hazır — kurmak ve yeniden başlatmak için tıklayın</value></data>
+  <data name="Msg.UpdateInstall"><value>Kur ve yeniden başlat</value></data>
+  <data name="Msg.UpdateLater"><value>Sonra</value></data>
+  <data name="Msg.UpdateApplyFailed"><value>Çalışan program değiştirilemedi (yazma izni eksik olabilir). Yeni program hâlâ şurada: {0}</value></data>
   <data name="Manager.UnsavedConfirm"><value>Kaydedilmemiş değişiklikler var. Kaydedilsin mi?</value></data>
   <data name="Manager.DontSave"><value>Kaydetme</value></data>
   <data name="Msg.HotkeyInvalid" xml:space="preserve"><value>{0} geçerli bir kısayol değil — Ayarlar’dan yenisini belirleyin.</value></data>

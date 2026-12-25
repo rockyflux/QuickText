@@ -62,18 +62,20 @@ public partial class AppDialog : Window
     }
 
     /// <summary>Two-button confirmation. Returns true if the primary button was chosen.
-    /// <para>The confirm button carries DANGER styling, not the accent: every caller of this method
-    /// asks about something irreversible (delete a category and its snippets, overwrite the data
-    /// folder from a backup, purge the trash), and the trash dialog already paints exactly those
-    /// actions red. Confirming in the same green used for Save / Send / Restore told the reader the
-    /// opposite of what the button does. If a genuinely benign confirmation ever needs this method,
-    /// give it a parameter rather than quietly repainting the destructive ones.</para></summary>
-    public static bool Confirm(Window owner, string title, string message, string okText, string? cancelText = null)
+    /// <para>By default the confirm button carries DANGER styling, not the accent: most callers ask
+    /// about something irreversible (delete a category and its snippets, overwrite the data folder
+    /// from a backup, purge the trash), and the trash dialog already paints exactly those actions
+    /// red. Confirming in the same green used for Save / Send / Restore told the reader the opposite
+    /// of what the button does. Pass <paramref name="danger"/> = false for a benign confirm (e.g.
+    /// install-and-restart) so the primary action keeps the accent style.</para></summary>
+    public static bool Confirm(Window? owner, string title, string message, string okText,
+                               string? cancelText = null, bool danger = true)
     {
-        var d = new AppDialog { Owner = owner, Title = title };
+        var d = new AppDialog { Title = title };
+        if (owner != null) d.Owner = owner;
         d.MessageText.Text = message;
         d.InputBox.Visibility = Visibility.Collapsed;
-        d.OkButton.Style = (Style)d.FindResource("DarkButtonDanger");
+        if (danger) d.OkButton.Style = (Style)d.FindResource("DarkButtonDanger");
         d.OkButton.Content = okText;
         d.CancelButton.Content = cancelText ?? L("Dialog.Cancel");
         return d.ShowDialog() == true;
@@ -105,9 +107,10 @@ public partial class AppDialog : Window
     }
 
     /// <summary>Single-button message.</summary>
-    public static void Alert(Window owner, string title, string message)
+    public static void Alert(Window? owner, string title, string message)
     {
-        var d = new AppDialog { Owner = owner, Title = title };
+        var d = new AppDialog { Title = title };
+        if (owner != null) d.Owner = owner;
         d.MessageText.Text = message;
         d.InputBox.Visibility = Visibility.Collapsed;
         d.CancelButton.Visibility = Visibility.Collapsed;

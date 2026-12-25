@@ -354,12 +354,16 @@ index.json 路径：{1}
   <data name="Settings.PortableRestart"><value>已切换便携模式，重启后生效。文本库可用「导出 / 导入备份」搬到新位置。</value></data>
   <data name="Settings.PortableFailed"><value>无法写入程序所在目录（可能装在 Program Files 等只读位置）。便携模式需把程序放到可写位置，如 U 盘。</value></data>
   <data name="Settings.CheckUpdates"><value>启动时检查更新</value></data>
-  <data name="Settings.CheckUpdatesHint"><value>开启后仅在启动时联网访问 GitHub 检查并下载新版本到本地，不会自动替换程序；与 AI 生成同属可选联网。</value></data>
+  <data name="Settings.CheckUpdatesHint"><value>默认开启。启动时联网访问 GitHub 检查并下载新版本到本地，确认后可安装并重启；可随时关闭。AI 生成仍为可选联网。</value></data>
   <data name="Settings.CheckNow"><value>立即检查</value></data>
   <data name="Msg.UpToDate"><value>已是最新版本。</value></data>
   <data name="Msg.UpdateCheckFailed"><value>检查更新失败，请稍后重试。</value></data>
   <data name="Msg.UpdateVerifyFailed"><value>下载的文件与发布的校验值不一致，已丢弃。请稍后重试。</value></data>
-  <data name="Msg.UpdateReady"><value>新版本 {0} 已就绪，新程序在 {1}。请先退出正在运行的程序，再把新程序复制过去完成更新。</value></data>
+  <data name="Msg.UpdateReady"><value>新版本 {0} 已就绪。立即安装并重启？</value></data>
+  <data name="Msg.UpdateReadyBalloon"><value>新版本 {0} 已就绪 — 点击安装并重启</value></data>
+  <data name="Msg.UpdateInstall"><value>安装并重启</value></data>
+  <data name="Msg.UpdateLater"><value>稍后</value></data>
+  <data name="Msg.UpdateApplyFailed"><value>无法替换当前程序（可能没有写入权限）。新程序仍在：{0}</value></data>
   <data name="Manager.UnsavedConfirm"><value>有未保存的改动，要保存吗？</value></data>
   <data name="Manager.DontSave"><value>不保存</value></data>
   <data name="Msg.HotkeyInvalid" xml:space="preserve"><value>「{0}」不是有效的热键，请在设置里重新设置。</value></data>

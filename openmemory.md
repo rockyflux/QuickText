@@ -26,6 +26,7 @@ Windows-only WPF / .NET 10 tray app: snippet manager + text expander (single-fil
 - **SearchPanel footer** — keyboard hints (↑↓ / esc / …) + result count; **FooterSwitch** autostart toggle sits immediately after the esc hint; footer chrome also drags (skips CheckBox / Thumb)
 - **SettingsWindow** — also exposes Autostart via `DarkCheckBox` (same `Interop.Autostart` path)
 - **Settings · About** (`SectionAbout`) — version chip (Abbr* brushes), recessed WinBg notes panel from embedded `docs/release-notes/v{ver}.md` via `ReleaseNotes.TryLoad` + `FormatForDisplay`; missing file → `Settings.WhatsNewMissing`
+- **UpdateApplier** (`Core/Updates`) — `--apply-update` helper: wait for old PID, copy staged `QuickText.exe` over install path with IO retries, relaunch; paired with `App.OfferInstallUpdate` / tray balloon click
 - **FooterSwitch** (`Theme.xaml`) — compact CheckBox track/thumb for chrome that cannot spare a full checkbox
 
 ## Patterns
@@ -36,6 +37,7 @@ Windows-only WPF / .NET 10 tray app: snippet manager + text expander (single-fil
 - Custom interactive styles must include `IsEnabled` opacity trigger + `AppFocusVisual` (enforced by `--smoke` `RequireDisabledState`)
 - Sync live OS autostart state with `Autostart.IsEnabled()`, not only the settings field
 - About "本版更新" requires `docs/release-notes/vX.Y.Z.md` matching the assembly version (embedded at Core build); do not delete notes when bumping marketing site version
+- In-app updates: `CheckUpdates` defaults ON for fresh installs; existing settings.json missing the field stay OFF (`SettingsStore.Load`). When on, startup runs `CheckForUpdatesAsync`. `UpdateService` stages the zip under Updates (checksum + `.complete`). UI offers confirm install-and-restart; staged exe runs `--apply-update <pid> <targetExe>` (`UpdateApplier`) to wait/copy/relaunch. Never overwrite the running image in place.
 
 ## User Defined Namespaces
 

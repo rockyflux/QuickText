@@ -243,12 +243,16 @@
   <data name="Settings.PortableRestart"><value>Modo portátil cambiado: reinicia para aplicar. Traslada tu biblioteca con Exportar / Importar copia.</value></data>
   <data name="Settings.PortableFailed"><value>No se puede escribir junto a la app (puede estar en una ubicación de solo lectura como Program Files). El modo portátil necesita la app en un lugar escribible, como una memoria USB.</value></data>
   <data name="Settings.CheckUpdates"><value>Buscar actualizaciones al iniciar</value></data>
-  <data name="Settings.CheckUpdatesHint"><value>Si se activa, la app contacta con GitHub una vez al iniciar para comprobar y descargar una versión más reciente al disco local. No sustituye el programa en ejecución; como la generación con IA, es acceso de red opcional.</value></data>
+  <data name="Settings.CheckUpdatesHint"><value>Activado por defecto. Al iniciar, la app contacta con GitHub para comprobar y descargar una versión más reciente; confirmas la instalación y el reinicio. Se puede desactivar en cualquier momento. La generación con IA sigue siendo opcional.</value></data>
   <data name="Settings.CheckNow"><value>Buscar ahora</value></data>
   <data name="Msg.UpToDate"><value>Tienes la última versión.</value></data>
   <data name="Msg.UpdateCheckFailed"><value>No se pudo buscar actualizaciones. Inténtalo más tarde.</value></data>
   <data name="Msg.UpdateVerifyFailed"><value>El archivo descargado no coincide con la suma de verificación publicada, así que se descartó. Vuelve a intentarlo más tarde.</value></data>
-  <data name="Msg.UpdateReady"><value>La versión {0} está lista. El nuevo programa está en {1}. Cierra el programa en ejecución y copia el nuevo encima para actualizar.</value></data>
+  <data name="Msg.UpdateReady"><value>La versión {0} está lista. ¿Instalar y reiniciar ahora?</value></data>
+  <data name="Msg.UpdateReadyBalloon"><value>La versión {0} está lista — haz clic para instalar y reiniciar</value></data>
+  <data name="Msg.UpdateInstall"><value>Instalar y reiniciar</value></data>
+  <data name="Msg.UpdateLater"><value>Más tarde</value></data>
+  <data name="Msg.UpdateApplyFailed"><value>No se pudo reemplazar el programa en ejecución (puede faltar permiso de escritura). El programa nuevo sigue en: {0}</value></data>
   <data name="Manager.UnsavedConfirm"><value>Hay cambios sin guardar. ¿Guardarlos?</value></data>
   <data name="Manager.DontSave"><value>No guardar</value></data>
   <data name="Msg.HotkeyInvalid" xml:space="preserve"><value>{0} no es un atajo válido: define uno nuevo en Configuración.</value></data>

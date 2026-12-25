@@ -243,12 +243,16 @@
   <data name="Settings.PortableRestart"><value>Переносной режим переключён — перезапустите для применения. Перенесите библиотеку через Экспорт / Импорт копии.</value></data>
   <data name="Settings.PortableFailed"><value>Не удаётся записать рядом с приложением (возможно, оно в папке только для чтения, например Program Files). Переносному режиму нужно, чтобы приложение было в папке с правом записи, например на USB-накопителе.</value></data>
   <data name="Settings.CheckUpdates"><value>Проверять обновления при запуске</value></data>
-  <data name="Settings.CheckUpdatesHint"><value>Если включено, при запуске приложение один раз обращается к GitHub, чтобы проверить и загрузить новую версию на локальный диск. Работающая программа не заменяется; как и генерация ИИ, это необязательный сетевой доступ.</value></data>
+  <data name="Settings.CheckUpdatesHint"><value>Включено по умолчанию. При запуске приложение обращается к GitHub, чтобы проверить и загрузить новую версию; установку и перезапуск подтверждаете вы. Можно отключить в любой момент. Генерация ИИ по-прежнему необязательна.</value></data>
   <data name="Settings.CheckNow"><value>Проверить сейчас</value></data>
   <data name="Msg.UpToDate"><value>У вас последняя версия.</value></data>
   <data name="Msg.UpdateCheckFailed"><value>Не удалось проверить обновления. Повторите попытку позже.</value></data>
   <data name="Msg.UpdateVerifyFailed"><value>Загруженный файл не совпал с опубликованной контрольной суммой, поэтому он был отброшен. Повторите попытку позже.</value></data>
-  <data name="Msg.UpdateReady"><value>Версия {0} готова. Новая программа находится в {1}. Закройте запущенную программу и скопируйте новую поверх неё, чтобы обновиться.</value></data>
+  <data name="Msg.UpdateReady"><value>Версия {0} готова. Установить и перезапустить сейчас?</value></data>
+  <data name="Msg.UpdateReadyBalloon"><value>Версия {0} готова — нажмите, чтобы установить и перезапустить</value></data>
+  <data name="Msg.UpdateInstall"><value>Установить и перезапустить</value></data>
+  <data name="Msg.UpdateLater"><value>Позже</value></data>
+  <data name="Msg.UpdateApplyFailed"><value>Не удалось заменить запущенную программу (возможно, нет прав на запись). Новая программа по-прежнему здесь: {0}</value></data>
   <data name="Manager.UnsavedConfirm"><value>Есть несохранённые изменения. Сохранить их?</value></data>
   <data name="Manager.DontSave"><value>Не сохранять</value></data>
   <data name="Msg.HotkeyInvalid" xml:space="preserve"><value>{0} — недопустимое сочетание клавиш. Задайте другое в настройках.</value></data>

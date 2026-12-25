@@ -243,12 +243,16 @@
   <data name="Settings.PortableRestart"><value>Modalità portatile cambiata — riavvia per applicare. Sposta la tua libreria di testi con Esporta / Importa backup.</value></data>
   <data name="Settings.PortableFailed"><value>Impossibile scrivere accanto all'app (potrebbe trovarsi in una posizione di sola lettura come Program Files). La modalità portatile richiede l'app in una posizione scrivibile, come una chiavetta USB.</value></data>
   <data name="Settings.CheckUpdates"><value>Controlla aggiornamenti all'avvio</value></data>
-  <data name="Settings.CheckUpdatesHint"><value>Se attivata, l'app contatta GitHub una volta all'avvio per verificare e scaricare una versione più recente sul disco locale. Non sostituisce il programma in esecuzione; come la generazione AI, è un accesso di rete opzionale.</value></data>
+  <data name="Settings.CheckUpdatesHint"><value>Attiva per impostazione predefinita. All'avvio l'app contatta GitHub per verificare e scaricare una versione più recente; confermi installazione e riavvio. Disattivabile in qualsiasi momento. La generazione AI resta opzionale.</value></data>
   <data name="Settings.CheckNow"><value>Controlla ora</value></data>
   <data name="Msg.UpToDate"><value>Hai già l'ultima versione.</value></data>
   <data name="Msg.UpdateCheckFailed"><value>Impossibile controllare gli aggiornamenti. Riprova più tardi.</value></data>
   <data name="Msg.UpdateVerifyFailed"><value>Il file scaricato non corrisponde al checksum pubblicato ed è stato scartato. Riprova più tardi.</value></data>
-  <data name="Msg.UpdateReady"><value>La versione {0} è pronta. Il nuovo programma si trova in {1}. Chiudi il programma in esecuzione e copia il nuovo sopra per aggiornare.</value></data>
+  <data name="Msg.UpdateReady"><value>La versione {0} è pronta. Installare e riavviare ora?</value></data>
+  <data name="Msg.UpdateReadyBalloon"><value>La versione {0} è pronta — fai clic per installare e riavviare</value></data>
+  <data name="Msg.UpdateInstall"><value>Installa e riavvia</value></data>
+  <data name="Msg.UpdateLater"><value>Più tardi</value></data>
+  <data name="Msg.UpdateApplyFailed"><value>Impossibile sostituire il programma in esecuzione (potrebbe mancare il permesso di scrittura). Il nuovo programma è ancora in: {0}</value></data>
   <data name="Manager.UnsavedConfirm"><value>Ci sono modifiche non salvate. Salvarle?</value></data>
   <data name="Manager.DontSave"><value>Non salvare</value></data>
   <data name="Msg.HotkeyInvalid" xml:space="preserve"><value>{0} non è una scorciatoia valida: impostane una nuova nelle Impostazioni.</value></data>

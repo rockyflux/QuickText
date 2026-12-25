@@ -70,10 +70,12 @@ public sealed class AppSettings
     public double BodyWinY { get; set; }
     public double BodyWinW { get; set; }
     public double BodyWinH { get; set; }
-    // Opt-in, OFF by default: when true the app contacts the GitHub Releases API at startup, and if
-    // a newer version exists downloads its zip and checksums (everything else stays fully offline).
-    // It never replaces the running program. Off keeps the "no network" promise intact.
-    public bool CheckUpdates { get; set; }
+    // ON by default for fresh installs: contact GitHub Releases at startup, and if a newer version
+    // exists download its zip and checksums. Staged under Updates; install-and-restart only after
+    // the user confirms. Existing settings.json that never wrote this field stay OFF (see
+    // SettingsStore.Load) so prior offline-by-default installs are not flipped. AI generate remains
+    // a separate opt-in.
+    public bool CheckUpdates { get; set; } = true;
 
     // Where the summon panel appears: "window" (active window's monitor, default),
     // "caret" (near the text caret, falls back to window), "fixed" (remembered position).

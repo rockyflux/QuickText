@@ -243,12 +243,16 @@
   <data name="Settings.PortableRestart"><value>สลับโหมดพกพาแล้ว — รีสตาร์ตเพื่อใช้งาน ย้ายคลังข้อความของคุณด้วยการส่งออก / นำเข้าข้อมูลสำรอง</value></data>
   <data name="Settings.PortableFailed"><value>เขียนข้างแอปไม่ได้ (อาจอยู่ในตำแหน่งอ่านอย่างเดียว เช่น Program Files) โหมดพกพาต้องวางแอปในตำแหน่งที่เขียนได้ เช่น USB</value></data>
   <data name="Settings.CheckUpdates"><value>ตรวจหาอัปเดตเมื่อเริ่มโปรแกรม</value></data>
-  <data name="Settings.CheckUpdatesHint"><value>เมื่อเปิดใช้งาน แอปจะติดต่อ GitHub หนึ่งครั้งตอนเริ่มต้นเพื่อตรวจหาและดาวน์โหลดเวอร์ชันใหม่ลงดิสก์ในเครื่อง ไม่แทนที่โปรแกรมที่กำลังทำงาน เช่นเดียวกับการสร้างด้วย AI นี่คือการเข้าถึงเครือข่ายแบบเลือกได้</value></data>
+  <data name="Settings.CheckUpdatesHint"><value>เปิดตามค่าเริ่มต้น ตอนเริ่มต้นแอปจะติดต่อ GitHub เพื่อตรวจหาและดาวน์โหลดเวอร์ชันใหม่ จากนั้นคุณยืนยันการติดตั้งและรีสตาร์ท ปิดได้ทุกเมื่อ การสร้างด้วย AI ยังเป็นแบบเลือกได้</value></data>
   <data name="Settings.CheckNow"><value>ตรวจสอบตอนนี้</value></data>
   <data name="Msg.UpToDate"><value>คุณใช้เวอร์ชันล่าสุดอยู่แล้ว</value></data>
   <data name="Msg.UpdateCheckFailed"><value>ตรวจหาอัปเดตไม่สำเร็จ โปรดลองใหม่ภายหลัง</value></data>
   <data name="Msg.UpdateVerifyFailed"><value>ไฟล์ที่ดาวน์โหลดไม่ตรงกับค่าตรวจสอบที่ประกาศไว้ จึงถูกยกเลิก กรุณาลองใหม่อีกครั้งในภายหลัง</value></data>
-  <data name="Msg.UpdateReady"><value>เวอร์ชัน {0} พร้อมแล้ว โปรแกรมใหม่อยู่ที่ {1} กรุณาออกจากโปรแกรมที่กำลังใช้งาน แล้วคัดลอกโปรแกรมใหม่ไปทับเพื่ออัปเดต</value></data>
+  <data name="Msg.UpdateReady"><value>เวอร์ชัน {0} พร้อมแล้ว ติดตั้งและรีสตาร์ทตอนนี้หรือไม่?</value></data>
+  <data name="Msg.UpdateReadyBalloon"><value>เวอร์ชัน {0} พร้อมแล้ว — คลิกเพื่อติดตั้งและรีสตาร์ท</value></data>
+  <data name="Msg.UpdateInstall"><value>ติดตั้งและรีสตาร์ท</value></data>
+  <data name="Msg.UpdateLater"><value>ภายหลัง</value></data>
+  <data name="Msg.UpdateApplyFailed"><value>ไม่สามารถแทนที่โปรแกรมที่กำลังทำงาน (อาจไม่มีสิทธิ์เขียน) โปรแกรมใหม่ยังอยู่ที่: {0}</value></data>
   <data name="Manager.UnsavedConfirm"><value>มีการเปลี่ยนแปลงที่ยังไม่ได้บันทึก ต้องการบันทึกหรือไม่</value></data>
   <data name="Manager.DontSave"><value>ไม่บันทึก</value></data>
   <data name="Msg.HotkeyInvalid" xml:space="preserve"><value>{0} ไม่ใช่คีย์ลัดที่ใช้ได้ — ตั้งใหม่ในการตั้งค่า</value></data>

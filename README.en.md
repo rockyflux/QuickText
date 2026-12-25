@@ -6,7 +6,7 @@
 
 Lives in the tray. Store email, signatures, templates, replies, prompts, Skills, images once — then in **any input box**, search or type an abbreviation and paste at the cursor.
 
-- Single portable exe — **no account, offline by default** (update check and AI generate are opt-in)
+- Single portable exe — **no account**; update check on startup is on by default (can turn off); AI generate stays opt-in
 - Data is local **JSON** (sync-drive friendly; plain text — use a password manager for secrets)
 - Dark / light / follow Windows; **18 UI languages**; settings apply instantly
 

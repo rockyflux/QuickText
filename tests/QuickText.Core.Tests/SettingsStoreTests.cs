@@ -21,7 +21,7 @@ public class SettingsStoreTests
         Assert.Equal(AppSettings.DefaultClipboardHistoryHotkey, s.ClipboardHistoryHotkey);
         Assert.Equal(AppSettings.DefaultClipboardHistoryMaxEntries, s.ClipboardHistoryMaxEntries);
         Assert.Equal("", s.Language);
-        Assert.False(s.CheckUpdates);   // opt-in; missing field must stay off
+        Assert.True(s.CheckUpdates);   // fresh install: check on startup by default
     }
 
     [Fact]
@@ -31,8 +31,23 @@ public class SettingsStoreTests
         try
         {
             var store = new SettingsStore(path);
+            store.Save(new AppSettings { CheckUpdates = false });
+            Assert.False(store.Load().CheckUpdates);
             store.Save(new AppSettings { CheckUpdates = true });
             Assert.True(store.Load().CheckUpdates);
+        }
+        finally { File.Delete(path); }
+    }
+
+    [Fact]
+    public void CheckUpdates_missing_from_an_existing_file_stays_off()
+    {
+        // Prior default was off. Upgrading must not flip long-lived configs that never wrote the key.
+        var path = TempFile();
+        try
+        {
+            File.WriteAllText(path, """{"hotkey":"F1","language":"zh-Hans"}""");
+            Assert.False(new SettingsStore(path).Load().CheckUpdates);
         }
         finally { File.Delete(path); }
     }

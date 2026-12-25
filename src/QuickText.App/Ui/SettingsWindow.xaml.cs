@@ -717,7 +717,8 @@ public partial class SettingsWindow : Window
 
     // Check the release server for a newer build right now (explicit user action, so it runs
     // regardless of the saved opt-in flag). A dialog is the reliable signal — tray balloons are
-    // easy to miss and can fail under Focus Assist / a missing shell icon.
+    // easy to miss and can fail under Focus Assist / a missing shell icon. When a build is ready,
+    // offer install-and-restart instead of lecturing the user to copy files by hand.
     private async void OnCheckUpdatesNow(object sender, RoutedEventArgs e)
     {
         CheckNowButton.IsEnabled = false;
@@ -726,9 +727,13 @@ public partial class SettingsWindow : Window
         {
             if (Application.Current is not App app) return;
             var outcome = await app.CheckForUpdatesAsync(manual: true);
+            if (outcome.Status == UpdateStatus.Ready)
+            {
+                app.OfferInstallUpdate(outcome, this);
+                return;
+            }
             string msg = outcome.Status switch
             {
-                UpdateStatus.Ready => string.Format(loc["Msg.UpdateReady"], outcome.Version, outcome.ExePath),
                 UpdateStatus.VerifyFailed => loc["Msg.UpdateVerifyFailed"],
                 UpdateStatus.UpToDate => loc["Msg.UpToDate"],
                 _ => loc["Msg.UpdateCheckFailed"],

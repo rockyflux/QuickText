@@ -243,12 +243,16 @@
   <data name="Settings.PortableRestart"><value>Portable mode switched — restart to apply. Move your text library with Export / Import backup.</value></data>
   <data name="Settings.PortableFailed"><value>Can't write next to the app (it may be in a read-only location like Program Files). Portable mode needs the app in a writable place, such as a USB stick.</value></data>
   <data name="Settings.CheckUpdates"><value>Check for updates on startup</value></data>
-  <data name="Settings.CheckUpdatesHint"><value>When on, the app contacts GitHub once at startup to check for and download a newer build to local disk. It never replaces the running program. Like AI generate, this is opt-in network access.</value></data>
+  <data name="Settings.CheckUpdatesHint"><value>On by default. At startup the app contacts GitHub to check for and download a newer build to local disk; you confirm install and restart. You can turn this off anytime. AI generate stays opt-in.</value></data>
   <data name="Settings.CheckNow"><value>Check now</value></data>
   <data name="Msg.UpToDate"><value>You're on the latest version.</value></data>
   <data name="Msg.UpdateCheckFailed"><value>Couldn't check for updates. Try again later.</value></data>
   <data name="Msg.UpdateVerifyFailed"><value>The downloaded file did not match the published checksum, so it was discarded. Please try again later.</value></data>
-  <data name="Msg.UpdateReady"><value>New version {0} is ready. The new program is at {1}. Quit the running program and copy it over to update.</value></data>
+  <data name="Msg.UpdateReady"><value>New version {0} is ready. Install and restart now?</value></data>
+  <data name="Msg.UpdateReadyBalloon"><value>New version {0} is ready — click to install and restart</value></data>
+  <data name="Msg.UpdateInstall"><value>Install and restart</value></data>
+  <data name="Msg.UpdateLater"><value>Later</value></data>
+  <data name="Msg.UpdateApplyFailed"><value>Couldn't replace the running program (write permission may be missing). The new program is still at: {0}</value></data>
   <data name="Manager.UnsavedConfirm"><value>You have unsaved changes. Save them?</value></data>
   <data name="Manager.DontSave"><value>Don't save</value></data>
   <data name="Msg.HotkeyInvalid" xml:space="preserve"><value>“{0}” isn’t a valid hotkey — set a new one in Settings.</value></data>

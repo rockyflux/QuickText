@@ -40,11 +40,11 @@ public sealed record UpdateOutcome(UpdateStatus Status, string? Version, string?
 /// the releases CDN — not the REST API. Unauthenticated API calls are capped at ~60/hour per IP
 /// and return 403 once exhausted; the HTML/CDN path is what users hit when browsing releases and
 /// does not share that quota.</para>
-/// <para><b>It never replaces the running program.</b> These releases are single-file
-/// self-contained executables, and Windows locks a running executable: overwriting it in place
-/// fails with a sharing violation and leaves a half-written install behind. So the new build is
-/// unpacked into a folder of its own and the user is told where it is — replacing the old one is
-/// their call, made with the old one closed.</para>
+/// <para>These releases are single-file self-contained executables, and Windows locks a running
+/// executable: overwriting it in place fails with a sharing violation. So this service only stages
+/// the new build under Updates (with a completion marker). The App layer then offers
+/// install-and-restart, which launches the staged exe with <c>--apply-update</c> after the user
+/// confirms — the running image is replaced only once it has exited.</para>
 /// </summary>
 public static class UpdateService
 {

@@ -243,12 +243,16 @@
   <data name="Settings.PortableRestart"><value>পোর্টেবল মোড বদলানো হয়েছে — প্রয়োগে পুনরায় চালু করুন। ব্যাকআপ রপ্তানি / আমদানি দিয়ে আপনার টেক্সট লাইব্রেরি সরান।</value></data>
   <data name="Settings.PortableFailed"><value>অ্যাপের পাশে লেখা যাচ্ছে না (এটি Program Files-এর মতো শুধু-পঠনযোগ্য স্থানে থাকতে পারে)। পোর্টেবল মোডের জন্য অ্যাপটি একটি লেখার-যোগ্য স্থানে থাকা দরকার, যেমন একটি USB স্টিক।</value></data>
   <data name="Settings.CheckUpdates"><value>চালু হওয়ার সময় আপডেট দেখুন</value></data>
-  <data name="Settings.CheckUpdatesHint"><value>চালু থাকলে অ্যাপটি শুরুতে একবার GitHub-এ সংযোগ করে নতুন সংস্করণ পরীক্ষা করে স্থানীয় ডিস্কে ডাউনলোড করে। চলমান প্রোগ্রাম প্রতিস্থাপন করে না; AI তৈরির মতো এটি ঐচ্ছিক নেটওয়ার্ক ব্যবহার।</value></data>
+  <data name="Settings.CheckUpdatesHint"><value>ডিফল্টভাবে চালু। শুরুতে অ্যাপটি GitHub-এ সংযোগ করে নতুন সংস্করণ পরীক্ষা ও ডাউনলোড করে; ইনস্টল ও রিস্টার্ট আপনি নিশ্চিত করেন। যেকোনো সময় বন্ধ করা যায়। AI তৈরি ঐচ্ছিকই থাকে।</value></data>
   <data name="Settings.CheckNow"><value>এখনই দেখুন</value></data>
   <data name="Msg.UpToDate"><value>আপনি সর্বশেষ সংস্করণে আছেন।</value></data>
   <data name="Msg.UpdateCheckFailed"><value>আপডেট দেখা যায়নি। পরে আবার চেষ্টা করুন।</value></data>
   <data name="Msg.UpdateVerifyFailed"><value>ডাউনলোড করা ফাইল প্রকাশিত যাচাইকারী মানের সঙ্গে মেলেনি, তাই সেটি বাতিল করা হয়েছে। অনুগ্রহ করে পরে আবার চেষ্টা করুন।</value></data>
-  <data name="Msg.UpdateReady"><value>নতুন সংস্করণ {0} প্রস্তুত। নতুন প্রোগ্রামটি এখানে আছে: {1}। আপডেট করতে চলমান প্রোগ্রামটি বন্ধ করে নতুনটির উপরে কপি করুন।</value></data>
+  <data name="Msg.UpdateReady"><value>নতুন সংস্করণ {0} প্রস্তুত। এখনই ইনস্টল করে রিস্টার্ট করবেন?</value></data>
+  <data name="Msg.UpdateReadyBalloon"><value>নতুন সংস্করণ {0} প্রস্তুত — ইনস্টল ও রিস্টার্ট করতে ক্লিক করুন</value></data>
+  <data name="Msg.UpdateInstall"><value>ইনস্টল করে রিস্টার্ট</value></data>
+  <data name="Msg.UpdateLater"><value>পরে</value></data>
+  <data name="Msg.UpdateApplyFailed"><value>চলমান প্রোগ্রাম প্রতিস্থাপন করা যায়নি (লেখার অনুমতি নাও থাকতে পারে)। নতুন প্রোগ্রাম এখনও এখানে: {0}</value></data>
   <data name="Manager.UnsavedConfirm"><value>সংরক্ষণ না করা পরিবর্তন আছে, সংরক্ষণ করবেন?</value></data>
   <data name="Manager.DontSave"><value>সংরক্ষণ করবেন না</value></data>
   <data name="Msg.HotkeyInvalid" xml:space="preserve"><value>{0} বৈধ হটকি নয় — সেটিংসে নতুন একটি সেট করুন।</value></data>

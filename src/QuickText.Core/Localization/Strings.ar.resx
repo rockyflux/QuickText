@@ -243,12 +243,16 @@
   <data name="Settings.PortableRestart"><value>تم تبديل الوضع المحمول — أعد التشغيل للتطبيق. انقل مكتبة نصوصك عبر تصدير / استيراد نسخة احتياطية.</value></data>
   <data name="Settings.PortableFailed"><value>تعذّرت الكتابة بجوار التطبيق (قد يكون في موقع للقراءة فقط مثل Program Files). يتطلب الوضع المحمول وجود التطبيق في مكان قابل للكتابة، مثل ذاكرة USB.</value></data>
   <data name="Settings.CheckUpdates"><value>التحقق من التحديثات عند بدء التشغيل</value></data>
-  <data name="Settings.CheckUpdatesHint"><value>عند التفعيل، يتصل التطبيق بـ GitHub مرة واحدة عند بدء التشغيل للتحقق من إصدار أحدث وتنزيله إلى القرص المحلي. لا يستبدل البرنامج قيد التشغيل؛ مثل توليد الذكاء الاصطناعي، هذا وصول شبكة اختياري.</value></data>
+  <data name="Settings.CheckUpdatesHint"><value>مفعّل افتراضيًا. عند بدء التشغيل يتصل التطبيق بـ GitHub للتحقق من إصدار أحدث وتنزيله؛ تؤكد التثبيت وإعادة التشغيل. يمكن إيقافه في أي وقت. توليد الذكاء الاصطناعي يبقى اختياريًا.</value></data>
   <data name="Settings.CheckNow"><value>تحقق الآن</value></data>
   <data name="Msg.UpToDate"><value>أنت تستخدم أحدث إصدار.</value></data>
   <data name="Msg.UpdateCheckFailed"><value>تعذّر التحقق من التحديثات. حاول مرة أخرى لاحقًا.</value></data>
   <data name="Msg.UpdateVerifyFailed"><value>الملف المنزَّل لم يطابق المجموع الاختباري المنشور، لذلك تم التخلص منه. يرجى المحاولة مرة أخرى لاحقًا.</value></data>
-  <data name="Msg.UpdateReady"><value>الإصدار {0} جاهز. البرنامج الجديد موجود في {1}. أغلق البرنامج الجاري تشغيله وانسخ الجديد فوقه لإتمام التحديث.</value></data>
+  <data name="Msg.UpdateReady"><value>الإصدار {0} جاهز. تثبيت وإعادة التشغيل الآن؟</value></data>
+  <data name="Msg.UpdateReadyBalloon"><value>الإصدار {0} جاهز — انقر للتثبيت وإعادة التشغيل</value></data>
+  <data name="Msg.UpdateInstall"><value>تثبيت وإعادة التشغيل</value></data>
+  <data name="Msg.UpdateLater"><value>لاحقًا</value></data>
+  <data name="Msg.UpdateApplyFailed"><value>تعذر استبدال البرنامج الجاري تشغيله (قد تنقص صلاحية الكتابة). البرنامج الجديد ما زال في: {0}</value></data>
   <data name="Manager.UnsavedConfirm"><value>لديك تغييرات غير محفوظة، هل تريد حفظها؟</value></data>
   <data name="Manager.DontSave"><value>عدم الحفظ</value></data>
   <data name="Msg.HotkeyInvalid" xml:space="preserve"><value>{0} ليس اختصارًا صالحًا — عيّن اختصارًا آخر في الإعدادات.</value></data>

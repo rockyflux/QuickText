@@ -243,12 +243,16 @@
   <data name="Settings.PortableRestart"><value>휴대용 모드가 전환되었습니다 — 적용하려면 다시 시작하세요. 백업 내보내기 / 가져오기로 텍스트 라이브러리를 옮기세요.</value></data>
   <data name="Settings.PortableFailed"><value>앱 옆에 쓸 수 없습니다(Program Files 같은 읽기 전용 위치일 수 있습니다). 휴대용 모드는 USB 같은 쓰기 가능한 위치에 앱이 있어야 합니다.</value></data>
   <data name="Settings.CheckUpdates"><value>시작 시 업데이트 확인</value></data>
-  <data name="Settings.CheckUpdatesHint"><value>켜면 시작할 때 한 번만 GitHub에 접속해 새 버전을 확인하고 로컬로 다운로드합니다. 실행 중인 프로그램을 자동으로 교체하지 않으며, AI 생성과 같이 선택적 네트워크 사용입니다.</value></data>
+  <data name="Settings.CheckUpdatesHint"><value>기본으로 켜져 있습니다. 시작할 때 GitHub에 접속해 새 버전을 확인하고 로컬로 다운로드합니다. 확인 후 설치하고 다시 시작할 수 있으며 언제든 끌 수 있습니다. AI 생성은 계속 선택 사항입니다.</value></data>
   <data name="Settings.CheckNow"><value>지금 확인</value></data>
   <data name="Msg.UpToDate"><value>최신 버전입니다.</value></data>
   <data name="Msg.UpdateCheckFailed"><value>업데이트를 확인하지 못했습니다. 나중에 다시 시도하세요.</value></data>
   <data name="Msg.UpdateVerifyFailed"><value>다운로드한 파일이 게시된 체크섬과 일치하지 않아 버렸습니다. 나중에 다시 시도해 주세요.</value></data>
-  <data name="Msg.UpdateReady"><value>버전 {0}이 준비되었습니다. 새 프로그램은 {1}에 있습니다. 업데이트하려면 실행 중인 프로그램을 종료한 뒤 새 프로그램을 그 위에 복사해 놓으세요.</value></data>
+  <data name="Msg.UpdateReady"><value>버전 {0}이 준비되었습니다. 지금 설치하고 다시 시작할까요?</value></data>
+  <data name="Msg.UpdateReadyBalloon"><value>버전 {0}이 준비되었습니다 — 클릭하여 설치하고 다시 시작</value></data>
+  <data name="Msg.UpdateInstall"><value>설치하고 다시 시작</value></data>
+  <data name="Msg.UpdateLater"><value>나중에</value></data>
+  <data name="Msg.UpdateApplyFailed"><value>실행 중인 프로그램을 바꿀 수 없습니다(쓰기 권한이 없을 수 있음). 새 프로그램은 여기 있습니다: {0}</value></data>
   <data name="Manager.UnsavedConfirm"><value>저장하지 않은 변경 사항이 있습니다. 저장할까요?</value></data>
   <data name="Manager.DontSave"><value>저장 안 함</value></data>
   <data name="Msg.HotkeyInvalid" xml:space="preserve"><value>“{0}”은(는) 유효한 단축키가 아닙니다. 설정에서 다시 지정하세요.</value></data>

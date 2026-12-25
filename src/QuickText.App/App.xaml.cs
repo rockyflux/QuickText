@@ -1,4 +1,5 @@
 using System;
+using System.Diagnostics;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Interop;
@@ -9,6 +10,7 @@ using QuickText.App.Ui;
 using QuickText.Core.Clipboard;
 using QuickText.Core.Interop;
 using QuickText.Core.Localization;
+using QuickText.Core.Updates;
 
 namespace QuickText.App;
 
@@ -29,8 +31,9 @@ public partial class App : Application
     // Session-only: hiding the ball does not survive a restart (every launch shows it again).
     private bool _floatBallHidden;
 
-    // Set only when the update-check balloon is showing; a click on it opens this release page.
-    private string? _updateUrl;
+    // Armed only while the "update ready" balloon is current; a click offers install-and-restart
+    // instead of opening the browser. Cleared whenever any other balloon shows.
+    private UpdateOutcome? _pendingUpdate;
 
     /// <summary>True during the --smoke window check, so window placement (WindowTheming) leaves the
     /// deliberately off-screen windows where the check parked them instead of centering them.</summary>
@@ -257,6 +260,15 @@ public partial class App : Application
     {
         base.OnStartup(e);
 
+        // Staged-update helper: the new exe was launched with --apply-update so it can wait for the
+        // old PID, overwrite the install path, and relaunch. Must run before the single-instance
+        // mutex, settings load, or any window — this process is not a normal session.
+        if (HandleApplyUpdateIfRequested(e.Args))
+        {
+            Shutdown();
+            return;
+        }
+
         // Decide installed-vs-portable before any path is read: a "QuickText.portable" file
         // next to the exe redirects settings/usage/backups under <exeDir>\Data.
         Core.AppPaths.SetExeDir(System.IO.Path.GetDirectoryName(Environment.ProcessPath) ?? Core.AppPaths.ExeDir);
@@ -355,15 +367,15 @@ public partial class App : Application
         // TaskbarIcon lives in App.xaml's resources, so it is never in a visual tree and never
         // loads. Without this the whole app runs with no tray icon at all: the only UI is a hotkey.
         if (!_tray.IsCreated) _tray.ForceCreate();
-        // Clicking the "new version available" balloon opens the release page. _updateUrl is armed
+        // Clicking the "update ready" balloon offers install-and-restart. _pendingUpdate is armed
         // only while that balloon is current — the Balloon() helper clears it whenever any other
-        // balloon shows — and consumed on click, so a click on an unrelated balloon never opens it.
+        // balloon shows — and consumed on click, so a click on an unrelated balloon never installs.
         _tray.TrayBalloonTipClicked += (_, _) =>
         {
-            if (_updateUrl is { } u)
+            if (_pendingUpdate is { } pending)
             {
-                _updateUrl = null;
-                try { System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo(u) { UseShellExecute = true }); } catch { }
+                _pendingUpdate = null;
+                OfferInstallUpdate(pending, owner: null);
             }
         };
 
@@ -446,19 +458,21 @@ public partial class App : Application
     /// <summary>
     /// Opt-in update check: ask GitHub for the latest release (alongside AI generate, the other
     /// opt-in network feature) and, if it is newer than this build, download it, check it against
-    /// the checksum the same release published, and unpack it where the user can find it. A
+    /// the checksum the same release published, and unpack it under Updates. A
     /// <paramref name="manual"/> check (the Settings button) also reports the up-to-date and
     /// failed cases; the silent startup check stays quiet unless there's actually something to
     /// report — outcomes are always written to the log either way.
-    /// <para>The running program is never replaced: Windows locks a running executable, so the new
-    /// build is unpacked into a folder of its own and the user is told where it is.</para>
+    /// <para>Windows locks a running executable, so the new build is staged first; the user then
+    /// confirms install-and-restart, which launches the staged exe with <c>--apply-update</c> to
+    /// replace this process after exit.</para>
     /// </summary>
     private bool _updateCheckRunning;
 
     /// <summary>
     /// Run one update check. Returns the outcome so Settings can show a dialog (tray balloons are
     /// easy to miss, and <see cref="Balloon"/> can fail under quiet hours / a missing shell icon).
-    /// Startup still uses balloons only — silent when up to date.
+    /// Startup still uses balloons only — silent when up to date. When a build is ready, a manual
+    /// check leaves prompting to the caller; startup arms a click-to-install balloon.
     /// </summary>
     public async Task<UpdateOutcome> CheckForUpdatesAsync(bool manual)
     {
@@ -475,8 +489,13 @@ public partial class App : Application
             {
                 case UpdateStatus.Ready:
                     Core.Log.Write($"update check: ready {outcome.Version} at {outcome.ExePath}");
-                    Balloon(string.Format(loc["Msg.UpdateReady"], outcome.Version, outcome.ExePath),
-                            NotificationIcon.Info, outcome.ReleaseUrl ?? UpdateService.ReleasePage);
+                    // Manual checks show a confirm dialog from Settings; startup uses a balloon
+                    // whose click offers the same install-and-restart confirm.
+                    if (!manual)
+                    {
+                        Balloon(string.Format(loc["Msg.UpdateReadyBalloon"], outcome.Version),
+                                NotificationIcon.Info, outcome);
+                    }
                     break;
                 case UpdateStatus.VerifyFailed:
                     // The download did not match the published checksum, so it was thrown away.
@@ -505,6 +524,130 @@ public partial class App : Application
         finally { _updateCheckRunning = false; }
     }
 
+    /// <summary>
+    /// Ask whether to install a staged update and restart. Returns true when the apply helper was
+    /// launched and this process is shutting down.
+    /// </summary>
+    public bool OfferInstallUpdate(UpdateOutcome outcome, Window? owner)
+    {
+        if (outcome.Status != UpdateStatus.Ready || string.IsNullOrWhiteSpace(outcome.ExePath))
+            return false;
+
+        var loc = LocalizationService.Instance;
+        string message = string.Format(loc["Msg.UpdateReady"], outcome.Version);
+        if (!AppDialog.Confirm(owner, loc["App.Name"], message, loc["Msg.UpdateInstall"],
+                               loc["Msg.UpdateLater"], danger: false))
+            return false;
+
+        return TryApplyUpdateAndRestart(outcome.ExePath!, owner);
+    }
+
+    /// <summary>
+    /// Launch the staged exe with <c>--apply-update</c>, then exit so it can overwrite this image.
+    /// </summary>
+    private bool TryApplyUpdateAndRestart(string stagedExe, Window? owner)
+    {
+        var loc = LocalizationService.Instance;
+        string? target = Environment.ProcessPath;
+        if (string.IsNullOrWhiteSpace(target))
+        {
+            AppDialog.Alert(owner ?? _hidden, loc["App.Name"],
+                string.Format(loc["Msg.UpdateApplyFailed"], stagedExe));
+            return false;
+        }
+
+        try
+        {
+            if (!System.IO.File.Exists(stagedExe))
+                throw new System.IO.FileNotFoundException("staged update executable not found", stagedExe);
+
+            var psi = new ProcessStartInfo
+            {
+                FileName = stagedExe,
+                UseShellExecute = false,
+            };
+            // ArgumentList (not a hand-quoted Arguments string) so paths with spaces survive.
+            psi.ArgumentList.Add(UpdateApplier.ApplyFlag);
+            psi.ArgumentList.Add(Environment.ProcessId.ToString(System.Globalization.CultureInfo.InvariantCulture));
+            psi.ArgumentList.Add(target);
+            if (Process.Start(psi) is null)
+                throw new InvalidOperationException("failed to start the update helper");
+
+            Core.Log.Write("update apply: helper started, shutting down to replace " + target);
+            ExitForUpdate();
+            return true;
+        }
+        catch (Exception ex)
+        {
+            Core.Log.Error("update apply", ex);
+            AppDialog.Alert(owner ?? _hidden, loc["App.Name"],
+                string.Format(loc["Msg.UpdateApplyFailed"], stagedExe));
+            return false;
+        }
+    }
+
+    /// <summary>Same teardown as tray Exit, used after launching the apply helper.</summary>
+    private void ExitForUpdate()
+    {
+        _hook?.Dispose();
+        _hotkey?.Dispose();
+        _captureHotkey?.Dispose();
+        _clipboardHotkey?.Dispose();
+        _quickSearchHotkey?.Dispose();
+        _clipboardWatcher?.Dispose();
+        _tapHook?.Dispose();
+        try { _clipboardPanel?.Close(); } catch { /* shutting down */ }
+        _clipboardPanel = null;
+        try { _floatBall?.Close(); } catch { /* shutting down */ }
+        _floatBall = null;
+        try { _tray?.Dispose(); } catch { /* shutting down */ }
+        Shutdown();
+    }
+
+    /// <summary>
+    /// Helper mode for a staged build: wait for the old process, copy over its path, relaunch.
+    /// Returns true when the args requested apply mode (success or failure — caller must exit).
+    /// </summary>
+    private static bool HandleApplyUpdateIfRequested(string[] args)
+    {
+        int pid;
+        string target;
+        try
+        {
+            if (!UpdateApplier.TryParseArgs(args, out pid, out target))
+                return false;
+        }
+        catch (Exception ex)
+        {
+            try
+            {
+                MessageBox.Show(ex.Message, "QuickText", MessageBoxButton.OK, MessageBoxImage.Warning);
+            }
+            catch { /* nowhere left to report */ }
+            return true;
+        }
+
+        string? source = Environment.ProcessPath;
+        try
+        {
+            if (string.IsNullOrWhiteSpace(source))
+                throw new InvalidOperationException("cannot resolve staged executable path");
+
+            UpdateApplier.ReplaceExecutable(source, target, pid);
+            Process.Start(new ProcessStartInfo(target) { UseShellExecute = true });
+        }
+        catch (Exception ex)
+        {
+            try
+            {
+                MessageBox.Show(ex.Message + (source is { Length: > 0 } s ? "\n\n" + s : ""),
+                    "QuickText", MessageBoxButton.OK, MessageBoxImage.Warning);
+            }
+            catch { /* nowhere left to report */ }
+        }
+        return true;
+    }
+
     /// <summary>A background index build finished. Two things hang off it.
     /// <para>A FAILURE has to be visible. An index that answers every query with nothing is
     /// indistinguishable from an empty library, except that the Manager still lists every snippet
@@ -526,20 +669,20 @@ public partial class App : Application
     }
 
     /// <summary>Every tray balloon goes through here so that showing any balloon OTHER than "update
-    /// available" disarms its click-to-download link (only that one passes a <paramref name="url"/>).
-    /// Otherwise an ignored update balloon would leave the link live, and the next click on an
-    /// unrelated balloon (captured / conflict / up-to-date) would open the browser.
+    /// ready" disarms its click-to-install payload (only that one passes a
+    /// <paramref name="pendingUpdate"/>). Otherwise an ignored update balloon would leave the
+    /// payload live, and the next click on an unrelated balloon would offer install.
     /// <para>Failures are swallowed: Focus Assist / a missing shell icon / H.NotifyIcon can throw
     /// from <c>ShowNotification</c>, and letting that escape turned "check failed" into a silent
     /// no-op for the Settings button (the dialog path is what still tells the user).</para></summary>
-    private void Balloon(string message, NotificationIcon icon, string? url = null)
+    private void Balloon(string message, NotificationIcon icon, UpdateOutcome? pendingUpdate = null)
     {
-        _updateUrl = url;
+        _pendingUpdate = pendingUpdate;
         try { _tray?.ShowNotification(LocalizationService.Instance["App.Name"], message, icon); }
         catch (Exception ex) { Core.Log.Error("tray balloon", ex); }
     }
 
-    /// <summary>Show an ordinary tray message from a sibling window (no click-through URL).</summary>
+    /// <summary>Show an ordinary tray message from a sibling window (no click-through install).</summary>
     internal void Notify(string message, bool warning = false) =>
         Balloon(message, warning ? NotificationIcon.Warning : NotificationIcon.Info);
 

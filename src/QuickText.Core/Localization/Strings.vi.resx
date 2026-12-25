@@ -243,12 +243,16 @@
   <data name="Settings.PortableRestart"><value>Đã chuyển chế độ di động — khởi động lại để áp dụng. Chuyển thư viện văn bản bằng Xuất / Nhập bản sao lưu.</value></data>
   <data name="Settings.PortableFailed"><value>Không ghi được cạnh ứng dụng (có thể ở vị trí chỉ đọc như Program Files). Chế độ di động cần ứng dụng ở nơi ghi được, chẳng hạn USB.</value></data>
   <data name="Settings.CheckUpdates"><value>Kiểm tra cập nhật khi khởi động</value></data>
-  <data name="Settings.CheckUpdatesHint"><value>Khi bật, ứng dụng chỉ truy cập GitHub một lần khi khởi động để kiểm tra và tải bản mới hơn về ổ đĩa cục bộ. Không thay thế chương trình đang chạy; giống tạo AI, đây là truy cập mạng tùy chọn.</value></data>
+  <data name="Settings.CheckUpdatesHint"><value>Bật mặc định. Khi khởi động, ứng dụng truy cập GitHub để kiểm tra và tải bản mới hơn; bạn xác nhận cài đặt và khởi động lại. Có thể tắt bất cứ lúc nào. Tạo AI vẫn là tùy chọn.</value></data>
   <data name="Settings.CheckNow"><value>Kiểm tra ngay</value></data>
   <data name="Msg.UpToDate"><value>Bạn đang dùng phiên bản mới nhất.</value></data>
   <data name="Msg.UpdateCheckFailed"><value>Không kiểm tra được cập nhật. Vui lòng thử lại sau.</value></data>
   <data name="Msg.UpdateVerifyFailed"><value>Tệp đã tải xuống không khớp với tổng kiểm tra đã công bố nên đã bị loại bỏ. Vui lòng thử lại sau.</value></data>
-  <data name="Msg.UpdateReady"><value>Phiên bản {0} đã sẵn sàng. Chương trình mới nằm ở {1}. Hãy thoát chương trình đang chạy rồi chép đè chương trình mới lên để cập nhật.</value></data>
+  <data name="Msg.UpdateReady"><value>Phiên bản {0} đã sẵn sàng. Cài đặt và khởi động lại ngay?</value></data>
+  <data name="Msg.UpdateReadyBalloon"><value>Phiên bản {0} đã sẵn sàng — nhấp để cài đặt và khởi động lại</value></data>
+  <data name="Msg.UpdateInstall"><value>Cài đặt và khởi động lại</value></data>
+  <data name="Msg.UpdateLater"><value>Để sau</value></data>
+  <data name="Msg.UpdateApplyFailed"><value>Không thể thay thế chương trình đang chạy (có thể thiếu quyền ghi). Chương trình mới vẫn ở: {0}</value></data>
   <data name="Manager.UnsavedConfirm"><value>Có thay đổi chưa được lưu. Lưu lại?</value></data>
   <data name="Manager.DontSave"><value>Không lưu</value></data>
   <data name="Msg.HotkeyInvalid" xml:space="preserve"><value>{0} không phải phím tắt hợp lệ — hãy đặt lại trong Cài đặt.</value></data>

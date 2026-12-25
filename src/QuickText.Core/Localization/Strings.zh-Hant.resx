@@ -243,12 +243,16 @@
   <data name="Settings.PortableRestart"><value>已切換便攜模式，重啟後生效。文字庫可用「匯出 / 匯入備份」搬到新位置。</value></data>
   <data name="Settings.PortableFailed"><value>無法寫入程式所在目錄（可能裝在 Program Files 等唯讀位置）。便攜模式需把程式放到可寫入位置，如 USB 隨身碟。</value></data>
   <data name="Settings.CheckUpdates"><value>啟動時檢查更新</value></data>
-  <data name="Settings.CheckUpdatesHint"><value>開啟後僅在啟動時連線 GitHub 檢查並下載新版本到本機，不會自動取代程式；與 AI 產生同屬可選連線。</value></data>
+  <data name="Settings.CheckUpdatesHint"><value>預設開啟。啟動時連線 GitHub 檢查並下載新版本到本機，確認後可安裝並重新啟動；可隨時關閉。AI 產生仍為可選連線。</value></data>
   <data name="Settings.CheckNow"><value>立即檢查</value></data>
   <data name="Msg.UpToDate"><value>已是最新版本。</value></data>
   <data name="Msg.UpdateCheckFailed"><value>檢查更新失敗，請稍後再試。</value></data>
   <data name="Msg.UpdateVerifyFailed"><value>下載的檔案與發布的校驗值不一致，已捨棄。請稍後再試。</value></data>
-  <data name="Msg.UpdateReady"><value>新版本 {0} 已就緒，新程式在 {1}。請先結束正在執行的程式，再將新程式複製過去以完成更新。</value></data>
+  <data name="Msg.UpdateReady"><value>新版本 {0} 已就緒。立即安裝並重新啟動？</value></data>
+  <data name="Msg.UpdateReadyBalloon"><value>新版本 {0} 已就緒 — 點一下安裝並重新啟動</value></data>
+  <data name="Msg.UpdateInstall"><value>安裝並重新啟動</value></data>
+  <data name="Msg.UpdateLater"><value>稍後</value></data>
+  <data name="Msg.UpdateApplyFailed"><value>無法取代目前程式（可能沒有寫入權限）。新程式仍在：{0}</value></data>
   <data name="Manager.UnsavedConfirm"><value>有未儲存的變更，要儲存嗎？</value></data>
   <data name="Manager.DontSave"><value>不儲存</value></data>
   <data name="Msg.HotkeyInvalid" xml:space="preserve"><value>「{0}」不是有效的熱鍵，請在設定裡重新設定。</value></data>

@@ -243,12 +243,16 @@
   <data name="Settings.PortableRestart"><value>Portabler Modus umgeschaltet – Neustart zum Übernehmen. Textbibliothek per Backup exportieren / importieren verschieben.</value></data>
   <data name="Settings.PortableFailed"><value>Schreiben neben der App nicht möglich (evtl. an einem schreibgeschützten Ort wie Program Files). Der portable Modus erfordert die App an einem schreibbaren Ort, etwa auf einem USB-Stick.</value></data>
   <data name="Settings.CheckUpdates"><value>Beim Start nach Updates suchen</value></data>
-  <data name="Settings.CheckUpdatesHint"><value>Wenn aktiviert, kontaktiert die App beim Start einmal GitHub, um eine neuere Version zu prüfen und lokal herunterzuladen. Das laufende Programm wird nicht ersetzt; wie bei AI-Generierung ist dies optionaler Netzwerkzugriff.</value></data>
+  <data name="Settings.CheckUpdatesHint"><value>Standardmäßig aktiv. Beim Start kontaktiert die App GitHub, um eine neuere Version zu prüfen und lokal herunterzuladen; Installation und Neustart bestätigen Sie. Jederzeit abschaltbar. AI-Generierung bleibt optional.</value></data>
   <data name="Settings.CheckNow"><value>Jetzt suchen</value></data>
   <data name="Msg.UpToDate"><value>Sie verwenden die neueste Version.</value></data>
   <data name="Msg.UpdateCheckFailed"><value>Update-Suche fehlgeschlagen. Bitte später erneut versuchen.</value></data>
   <data name="Msg.UpdateVerifyFailed"><value>Die heruntergeladene Datei stimmt nicht mit der veröffentlichten Prüfsumme überein und wurde verworfen. Bitte später erneut versuchen.</value></data>
-  <data name="Msg.UpdateReady"><value>Version {0} ist bereit. Das neue Programm liegt unter {1}. Beenden Sie das laufende Programm und kopieren Sie das neue darüber, um zu aktualisieren.</value></data>
+  <data name="Msg.UpdateReady"><value>Version {0} ist bereit. Jetzt installieren und neu starten?</value></data>
+  <data name="Msg.UpdateReadyBalloon"><value>Version {0} ist bereit — klicken zum Installieren und Neu starten</value></data>
+  <data name="Msg.UpdateInstall"><value>Installieren und neu starten</value></data>
+  <data name="Msg.UpdateLater"><value>Später</value></data>
+  <data name="Msg.UpdateApplyFailed"><value>Das laufende Programm konnte nicht ersetzt werden (möglicherweise fehlt die Schreibberechtigung). Das neue Programm liegt weiterhin unter: {0}</value></data>
   <data name="Manager.UnsavedConfirm"><value>Es gibt ungespeicherte Änderungen. Speichern?</value></data>
   <data name="Manager.DontSave"><value>Nicht speichern</value></data>
   <data name="Msg.HotkeyInvalid" xml:space="preserve"><value>{0} ist kein gültiges Tastenkürzel — lege in den Einstellungen ein neues fest.</value></data>
